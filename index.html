@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="A">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tom Goodman · Painting &amp; Decorating</title>
+  <meta name="claude:search" content="Home page design for a high-end painting and decorating studio. A floating switcher flicks the whole page between three brand colourways: Heritage Green, Midnight and Champagne, and Tobacco and Ochre. Quiet luxury look with a serif display face, arches, colour-card strips and brass double rules.">
+  <meta name="description" content="Fine decorating for exceptional homes and spaces. Specialist painting and decorating for private homes, hotels, restaurants, offices and retail.">
+  <script>
+    // Apply the saved or linked style before first paint, so the page never flashes.
+    (function () {
+      var q = new URLSearchParams(location.search).get('style');
+      var t = (q || localStorage.getItem('tg-style') || 'A').toUpperCase();
+      if (!/^[ABC]$/.test(t)) t = 'A';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="wm" href="#top" aria-label="Tom Goodman Painting and Decorating, home">
+      <span class="wm__name">Tom Goodman</span>
+      <span class="wm__rule"></span>
+      <span class="wm__sub">Painting &amp; Decorating</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#residential">Residential</a>
+      <a href="#commercial">Commercial</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#studio">The Studio</a>
+      <a class="btn btn--primary btn--sm" href="#consultation">Consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- A · Split hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow">Painting &amp; Decorating</span>
+        <h1>Rooms that feel finished.</h1>
+        <p class="lead">Fine decorating for exceptional homes and spaces. Every surface filled, sanded and primed before a drop of colour.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#consultation">Arrange a consultation</a>
+          <a class="link" href="#portfolio">View the portfolio</a>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="room">
+          <div class="room__panel" style="left:7%;top:10%;width:22%;height:56%"></div>
+          <div class="room__panel" style="right:7%;top:10%;width:22%;height:56%"></div>
+          <div class="room__arch"></div>
+          <div class="room__dado"></div>
+          <div class="room__skirting"></div>
+          <div class="room__floor"></div>
+          <div class="room__light"></div>
+        </div>
+        <div class="hero__card">
+          <span class="chip"></span>
+          <span><small>Walls &amp; joinery</small><strong data-colour-name>Goodman Green</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C · Centred intro -->
+  <section class="section section--alt intro" id="studio">
+    <div class="container">
+      <span class="eyebrow">The studio</span>
+      <h2>The quiet work behind beautiful colour.</h2>
+      <p class="lead">We are a specialist decorating studio for fine private homes and considered commercial spaces. The preparation is meticulous, the lines are perfect, and your home or business is treated with respect from the first dust sheet to the last.</p>
+      <div class="dbl dbl--center"></div>
+    </div>
+  </section>
+
+  <!-- Two pathways -->
+  <section class="section">
+    <div class="container paths">
+      <a class="path path--res" href="#residential" id="residential">
+        <div>
+          <span class="eyebrow">For the home</span>
+          <h3>Residential</h3>
+          <p>Period and architect-designed homes, second homes and new-build luxury. We work alongside owners, interior designers and architects.</p>
+          <ul><li>Interiors</li><li>Exteriors</li><li>Sash windows</li><li>Wallpaper</li><li>Colour advice</li></ul>
+        </div>
+        <span class="path__go">Explore residential <span>→</span></span>
+      </a>
+      <a class="path path--com" href="#commercial" id="commercial">
+        <div>
+          <span class="eyebrow">For business</span>
+          <h3>Commercial</h3>
+          <p>Hotels, restaurants, galleries, offices and retail. Commercial finishes delivered to programme, out of hours where needed.</p>
+          <ul><li>Hospitality</li><li>Offices</li><li>Retail</li><li>Lettings portfolios</li></ul>
+        </div>
+        <span class="path__go">Explore commercial <span>→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- D · Services -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="head">
+        <div>
+          <span class="eyebrow">What we do</span>
+          <h2>Exceptional spaces deserve exceptional preparation.</h2>
+        </div>
+        <div class="card-strip" style="width:260px" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="services">
+        <article class="service">
+          <div class="service__num">No. 01</div>
+          <h3>Interior decorating</h3>
+          <p>Walls, ceilings and joinery, prepared by hand and finished with brush and roller to a flawless, even sheen.</p>
+        </article>
+        <article class="service">
+          <div class="service__num">No. 02</div>
+          <h3>Exteriors</h3>
+          <p>Render, masonry and timber protected and refreshed with breathable, long-lasting systems suited to the coast.</p>
+        </article>
+        <article class="service">
+          <div class="service__num">No. 03</div>
+          <h3>Period &amp; sash</h3>
+          <p>Careful restoration of sash windows, panelling and cornicing, with the patience older buildings ask for.</p>
+        </article>
+        <article class="service">
+          <div class="service__num">No. 04</div>
+          <h3>Wallpaper hanging</h3>
+          <p>Hand-printed papers, murals and grasscloths, matched and hung with precision.</p>
+        </article>
+        <article class="service">
+          <div class="service__num">No. 05</div>
+          <h3>Specialist finishes</h3>
+          <p>Limewash, eggshell, estate emulsions and hand-painted kitchens and furniture.</p>
+        </article>
+        <article class="service">
+          <div class="service__num">No. 06</div>
+          <h3>Colour consultancy</h3>
+          <p>Advice on colour, sheen and light, so each room feels right morning and evening.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- E · Portfolio mosaic -->
+  <section class="section" id="portfolio">
+    <div class="container">
+      <div class="head">
+        <div>
+          <span class="eyebrow">Selected work</span>
+          <h2>From the portfolio</h2>
+        </div>
+        <a class="link" href="#portfolio">All case studies</a>
+      </div>
+      <div class="mosaic">
+        <figure class="tile tile--tall">
+          <div class="tile__img"><div class="wall wall--a"><span class="frame"></span><span class="tag">Photography to follow</span></div></div>
+          <figcaption><b>Georgian townhouse</b><span>Residential</span></figcaption>
+        </figure>
+        <figure class="tile tile--sq">
+          <div class="tile__img"><div class="wall wall--b"><span class="tag">Photography to follow</span></div></div>
+          <figcaption><b>Boutique hotel</b><span>Hospitality</span></figcaption>
+        </figure>
+        <figure class="tile tile--arch" style="grid-row: span 2">
+          <div class="tile__img"><div class="wall wall--c"></div></div>
+          <figcaption><b>Coastal house</b><span>Residential</span></figcaption>
+        </figure>
+        <figure class="tile tile--sq">
+          <div class="tile__img"><div class="wall wall--d"><span class="tag">Photography to follow</span></div></div>
+          <figcaption><b>Restaurant</b><span>Commercial</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section section--alt">
+    <div class="container process">
+      <div class="process__intro">
+        <span class="eyebrow">How we work</span>
+        <h2>Preparation is the product.</h2>
+        <div class="dbl"></div>
+        <p class="muted">The finish is won long before the colour goes on. Clear, fixed proposals. No surprises.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step__num">Step<span>01</span></div>
+          <div><h3>Consultation</h3><p>We visit, listen and look closely at the rooms, the light and how the space is used.</p></div>
+        </li>
+        <li class="step">
+          <div class="step__num">Step<span>02</span></div>
+          <div><h3>Proposal</h3><p>A clear, fixed proposal with products, preparation and programme set out in full.</p></div>
+        </li>
+        <li class="step">
+          <div class="step__num">Step<span>03</span></div>
+          <div><h3>Preparation</h3><p>Floors and furniture protected. Every surface filled, sanded and primed.</p></div>
+        </li>
+        <li class="step">
+          <div class="step__num">Step<span>04</span></div>
+          <div><h3>The finish</h3><p>Colour applied with care, checked in every light, and the site left as we found it.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="section quote">
+    <div class="container">
+      <span class="eyebrow">Kind words</span>
+      <blockquote>“Client review to go here, once Tom has chosen the ones he would like to feature.”</blockquote>
+      <cite>Placeholder · Client name</cite>
+      <div class="dbl dbl--center"></div>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section class="section" style="padding-top:0">
+    <div class="container"><div class="creds">
+      <div><b>Fully insured</b>Public liability</div>
+      <div><b>Accredited</b>Details to follow</div>
+      <div><b>Out of hours</b>For commercial</div>
+      <div><b>Cornwall</b>&amp; further afield</div>
+    </div></div>
+  </section>
+
+  <!-- F · CTA band -->
+  <section class="section--dark cta" id="consultation">
+    <div class="container cta__inner">
+      <div>
+        <span class="eyebrow">Consultation</span>
+        <h2>Tell us about your rooms.</h2>
+        <p>Arrange a consultation and we will visit, advise and send a clear proposal.</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--inverse" href="#consultation">Arrange a consultation</a>
+        <a class="cta__phone" href="#consultation">Phone number to follow</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="wm" href="#top">
+          <span class="wm__name">Tom Goodman</span>
+          <span class="wm__rule"></span>
+          <span class="wm__sub">Painting &amp; Decorating</span>
+        </a>
+        <p>Fine decorating for exceptional homes and spaces.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><li><a href="#residential">Residential</a></li><li><a href="#commercial">Commercial</a></li><li><a href="#portfolio">Portfolio</a></li></ul>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul><li><a href="#studio">About Tom</a></li><li><a href="#studio">Journal</a></li><li><a href="#consultation">Consultation</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li>Email to follow</li><li>Phone to follow</li><li>Areas served</li></ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© 2026 Tom Goodman Painting &amp; Decorating</span>
+      <span>Insured · Accredited · Privacy</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Style switcher: a review tool for choosing a colourway. Remove before launch. -->
+<aside class="switcher" id="switcher" aria-label="Brand style switcher">
+  <div class="switcher__title">
+    <span>Brand style</span>
+    <kbd>Keys 1 · 2 · 3</kbd>
+    <button class="switcher__hide" type="button" data-min>Hide</button>
+  </div>
+  <div class="switcher__opts">
+    <button type="button" data-style="A" aria-pressed="true">
+      <span class="switcher__letter">A</span><span><b>Heritage Green</b></span>
+      <span class="switcher__sw"><i style="background:#2F3B32"></i><i style="background:#6E2F2B"></i><i style="background:#34495A"></i><i style="background:#A88A5A"></i></span>
+    </button>
+    <button type="button" data-style="B" aria-pressed="false">
+      <span class="switcher__letter">B</span><span><b>Midnight &amp; Champagne</b></span>
+      <span class="switcher__sw"><i style="background:#1F2A3A"></i><i style="background:#8A4A35"></i><i style="background:#56655A"></i><i style="background:#B9A47C"></i></span>
+    </button>
+    <button type="button" data-style="C" aria-pressed="false">
+      <span class="switcher__letter">C</span><span><b>Tobacco &amp; Ochre</b></span>
+      <span class="switcher__sw"><i style="background:#4A3428"></i><i style="background:#8A5A1C"></i><i style="background:#4F5F68"></i><i style="background:#A27D4C"></i></span>
+    </button>
+  </div>
+</aside>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
