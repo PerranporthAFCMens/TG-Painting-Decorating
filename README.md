@@ -16,4 +16,4 @@ All three palettes live as CSS variables in `assets/styles.css` under `[data-the
 
 Open `index.html` in a browser to view; no build step.
 
-Still to come: Tom's logo (an interim wordmark is in place), photography, reviews, contact details and accreditations.
+Tom's logo is drawn inline as an SVG in `currentColor`, so it takes each style's colour. Vector files in every palette colour are in `assets/logo/`. Still to come: photography, reviews, contact details and accreditations.
