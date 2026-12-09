@@ -152,12 +152,22 @@ h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; }
 .nav a:not(.btn):hover { border-color: var(--metal); }
 .nav-toggle { display: none; }
 
-/* Wordmark (interim, until Tom's logo arrives) */
-.wm { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--primary); }
+/* Logo: Tom's badge, used as a mask so it takes the colour of each style */
+.brand { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; color: var(--primary); }
+.logo {
+  display: block; flex: none; width: 64px; height: 64px;
+  background: currentColor;
+  -webkit-mask: url("logo/tg-badge.png") center / contain no-repeat;
+          mask: url("logo/tg-badge.png") center / contain no-repeat;
+  transition: background var(--dur-slow) var(--ease);
+}
+.logo--intro { width: 112px; height: 112px; margin: 0 auto var(--space-6); color: var(--primary); }
+.logo--footer { width: 148px; height: 148px; color: var(--metal); }
+/* Name set beside the badge, because the ring lettering is too small to read at header size */
+.wm { display: inline-flex; flex-direction: column; align-items: center; color: inherit; }
 .wm__name { white-space: nowrap; font: 500 22px/1 var(--font-display); letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; }
 .wm__rule { width: 100%; height: 1px; background: currentColor; opacity: .6; margin: 7px 0 6px; }
 .wm__sub { font: 400 9px/1 var(--font-body); letter-spacing: .42em; text-transform: uppercase; padding-left: .42em; }
-.footer .wm { color: var(--metal); }
 
 /* ---------- Hero (split) ---------- */
 .hero { padding: var(--space-9) 0 var(--space-10); }
@@ -369,6 +379,8 @@ h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; }
   body { font-size: 17px; }
   .header .wm__name { font-size: 17px; }
   .header .wm__sub { font-size: 8px; }
+  .header .logo { width: 52px; height: 52px; }
+  .brand { gap: 12px; }
   .section { padding: var(--space-9) 0; }
   .hero { padding: var(--space-7) 0 var(--space-9); }
   .hero__card { left: var(--space-4); bottom: var(--space-4); padding: var(--space-4); }

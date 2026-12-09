@@ -16,4 +16,4 @@ All three palettes live as CSS variables in `assets/styles.css` under `[data-the
 
 Open `index.html` in a browser to view; no build step.
 
-Still to come: Tom's logo (an interim wordmark is in place), photography, reviews, contact details and accreditations.
+Tom's logo is in `assets/logo/` as a transparent PNG and is coloured per style with a CSS mask. Still to come: photography, reviews, contact details and accreditations.
