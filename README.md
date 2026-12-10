@@ -26,6 +26,6 @@ The pictures come from `assets/album/photos.js`. To load Tom's photos, list the 
 
     python3 tools/prepare_photos.py selection.json
 
-That fixes rotation, strips location data, writes large and thumbnail JPEGs to `assets/album/` and rewrites `photos.js`. The first 17 photos (three jobs: a blue sea-view bedroom suite, a wallpapered bedroom and a pink cottage exterior) are in. The best are also used on the home page: the slideshow, the Interior, Wallpaper and Exteriors cards, the first three Recent Projects and About Tom. The other cards still use the painted-room illustrations until more photos arrive.
+That fixes rotation, strips location data, writes large and thumbnail JPEGs to `assets/album/` and rewrites `photos.js`. The first 19 photos (four jobs: a blue sea-view bedroom suite, a wallpapered bedroom, a pink cottage exterior and a sage green office) are in. The best are also used on the home page: the slideshow, the Interior, Wallpaper and Exteriors cards, the first four Recent Projects and About Tom. The Specialist Finishes card plays a short silent clip of Tom brushing on a cloudy blue finish (`assets/video/`, sped up 2x, held still when reduced motion is on). The other cards still use the painted-room illustrations until more photos arrive.
 
 Tom's logo is drawn inline as an SVG in `currentColor`, so it takes each style's colour. Vector files in every palette colour are in `assets/logo/`. Still to come: photography, reviews, contact details and accreditations.

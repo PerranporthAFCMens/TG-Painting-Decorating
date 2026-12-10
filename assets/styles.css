@@ -130,9 +130,9 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 .scene .f  { fill: color-mix(in srgb, var(--metal) 45%, #2a211a); }
 .scene .fd { fill: color-mix(in srgb, var(--metal) 30%, #1b1511); }
 .ph { position: relative; overflow: hidden; background: var(--wall, var(--primary)); }
-.ph svg, .ph img { width: 100%; height: 100%; }
-.ph img { object-fit: cover; }
-.ph:has(img)::after { display: none; } /* real photos need no painted light */
+.ph svg, .ph img, .ph video { width: 100%; height: 100%; }
+.ph img, .ph video { display: block; object-fit: cover; }
+.ph:has(img)::after, .ph:has(video)::after { display: none; } /* real photos need no painted light */
 .ph::after { /* soft daylight from the left and a gentle vignette, for a photographic feel */
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
@@ -183,8 +183,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 .card { margin: 0; text-decoration: none; color: inherit; display: block; }
 .card .ph { aspect-ratio: 4 / 5; }
 .grid--3 .card .ph { aspect-ratio: 4 / 5; }
-.card .ph svg, .card .ph img { transition: transform 1.2s var(--ease); }
-.card:hover .ph svg, .card:hover .ph img { transform: scale(1.03); }
+.card .ph svg, .card .ph img, .card .ph video { transition: transform 1.2s var(--ease); }
+.card:hover .ph svg, .card:hover .ph img, .card:hover .ph video { transform: scale(1.03); }
 .card h3 { margin-top: 16px; font-size: 20px; color: var(--text); }
 .card .meta { display: block; margin-top: 2px; font: italic 400 16px/1.3 var(--font-display); color: var(--text-muted); }
 .card p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--text-muted); max-width: 34em; }
