@@ -130,7 +130,9 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 .scene .f  { fill: color-mix(in srgb, var(--metal) 45%, #2a211a); }
 .scene .fd { fill: color-mix(in srgb, var(--metal) 30%, #1b1511); }
 .ph { position: relative; overflow: hidden; background: var(--wall, var(--primary)); }
-.ph svg { width: 100%; height: 100%; }
+.ph svg, .ph img { width: 100%; height: 100%; }
+.ph img { object-fit: cover; }
+.ph:has(img)::after { display: none; } /* real photos need no painted light */
 .ph::after { /* soft daylight from the left and a gentle vignette, for a photographic feel */
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
@@ -142,6 +144,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 .hero { position: relative; height: clamp(420px, 68vh, 780px); background: var(--text); overflow: hidden; }
 .hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
 .hero__slide.is-on { opacity: 1; }
+.hero::before { /* a soft shade so the white caption and dots read over pale floors */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 32%; z-index: 1; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.38));
+}
 .hero__slide .ph { position: absolute; inset: 0; }
 .hero__arrow {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
@@ -177,8 +183,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 .card { margin: 0; text-decoration: none; color: inherit; display: block; }
 .card .ph { aspect-ratio: 4 / 5; }
 .grid--3 .card .ph { aspect-ratio: 4 / 5; }
-.card .ph svg { transition: transform 1.2s var(--ease); }
-.card:hover .ph svg { transform: scale(1.03); }
+.card .ph svg, .card .ph img { transition: transform 1.2s var(--ease); }
+.card:hover .ph svg, .card:hover .ph img { transform: scale(1.03); }
 .card h3 { margin-top: 16px; font-size: 20px; color: var(--text); }
 .card .meta { display: block; margin-top: 2px; font: italic 400 16px/1.3 var(--font-display); color: var(--text-muted); }
 .card p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--text-muted); max-width: 34em; }
@@ -186,6 +192,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 /* ---------- About: picture and a few words, side by side ---------- */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
 .about .ph { aspect-ratio: 5 / 4; }
+.about .ph--portrait { aspect-ratio: 4 / 5; max-height: 640px; width: auto; }
 .about h2 { font-size: clamp(28px, 2.4vw, 36px); margin-bottom: 20px; }
 .about p { color: var(--text-muted); max-width: 32em; }
 .about .quiet-link { display: inline-block; margin-top: 12px; }

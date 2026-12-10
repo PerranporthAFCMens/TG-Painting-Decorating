@@ -1,25 +1,20 @@
-/* The album's photographs, in the order they appear.
-   Each entry:
-     src      large image, about 2000px on the long edge (assets/album/large/...)
-     thumb    small image for the contents grid (assets/album/thumb/...)
-     w, h     pixel size of src, so pages lay out before images load
-     title    short caption, e.g. "Drawing room"
-     place    optional second line, e.g. "Georgian townhouse, Truro"
-     alt      what the picture shows, for screen readers
-   tools/prepare_photos.py writes this file from a folder of originals.
-   Until Tom's photographs are in, entries with "scene" draw a painted-room
-   illustration instead (the same ones used on the home page). */
+/* The album's photographs, in order. Written by tools/prepare_photos.py. */
 window.TG_ALBUM = [
-  { scene: 's-panel',   wall: 'primary',      title: 'Drawing room',          place: 'Panelling picked out in two tones' },
-  { scene: 's-arch',    wall: 'secondary',    title: 'Hallway',               place: 'Arch, skirting and stair' },
-  { scene: 's-kitchen', wall: 'accent',       title: 'Hand-painted kitchen',  place: 'Cabinetry, brushed by hand' },
-  { scene: 's-sash',    wall: 'surface-tint', title: 'Sash windows',          place: 'Restored and repainted' },
-  { scene: 's-paper',   wall: 'primary',      title: 'Wallpaper',             place: 'Hand-printed paper, matched and hung' },
-  { scene: 's-facade',  wall: 'secondary',    title: 'Front door',            place: 'Exterior, made for the coast' },
-  { scene: 's-hotel',   wall: 'primary',      title: 'Hotel bedroom',         place: 'Decorated with the hotel open' },
-  { scene: 's-dining',  wall: 'metal',        title: 'Restaurant',            place: 'Dining room and bar' },
-  { scene: 's-arch',    wall: 'accent',       title: 'Landing',               place: 'Limewash walls' },
-  { scene: 's-panel',   wall: 'secondary',    title: 'Study',                 place: 'Deep colour, soft eggshell' },
-  { scene: 's-kitchen', wall: 'primary',      title: 'Pantry',                place: 'Shelving and doors' },
-  { scene: 's-sash',    wall: 'accent',       title: 'Bay window',            place: 'Shutters and cornice' }
+  {"src": "assets/album/large/01-bedroom-with-a-sea-view.jpg", "thumb": "assets/album/thumb/01-bedroom-with-a-sea-view.jpg", "w": 1600, "h": 900, "title": "Bedroom with a sea view", "place": "Deep blue walls under a white vaulted ceiling", "alt": "Bedroom with deep blue walls, a white vaulted ceiling and a wide window looking out to sea"},
+  {"src": "assets/album/large/02-gable-end.jpg", "thumb": "assets/album/thumb/02-gable-end.jpg", "w": 1600, "h": 900, "title": "Gable end", "place": "Blue carried right up into the apex", "alt": "Deep blue gable wall rising to the apex of a vaulted ceiling, with a window over the sea"},
+  {"src": "assets/album/large/03-bedroom-and-landing.jpg", "thumb": "assets/album/thumb/03-bedroom-and-landing.jpg", "w": 1600, "h": 900, "title": "Bedroom and landing", "place": "Crisp lines where blue meets white", "alt": "Blue bedroom with wall lights and a white ceiling, looking through to the landing"},
+  {"src": "assets/album/large/04-bedside-wall.jpg", "thumb": "assets/album/thumb/04-bedside-wall.jpg", "w": 1600, "h": 900, "title": "Bedside wall", "place": "Wall lights against deep blue", "alt": "Deep blue bedroom wall with two brass wall lights beneath a vaulted ceiling"},
+  {"src": "assets/album/large/05-dressing-room.jpg", "thumb": "assets/album/thumb/05-dressing-room.jpg", "w": 900, "h": 1600, "title": "Dressing room", "place": "Soft white walls beside oak wardrobes", "alt": "Narrow dressing room with soft white walls, oak wardrobes and a window at the end"},
+  {"src": "assets/album/large/06-dressing-room.jpg", "thumb": "assets/album/thumb/06-dressing-room.jpg", "w": 900, "h": 1600, "title": "Dressing room", "place": "Looking back to the door", "alt": "Dressing room with oak wardrobes along one wall and a white wall rising to a sloped ceiling"},
+  {"src": "assets/album/large/07-wallpaper-to-the-apex.jpg", "thumb": "assets/album/thumb/07-wallpaper-to-the-apex.jpg", "w": 900, "h": 1600, "title": "Wallpaper to the apex", "place": "Floral paper above sage panelling, roll-top bath beyond", "alt": "Green floral wallpaper rising to a sloped ceiling above sage tongue-and-groove panelling, with a bathroom and roll-top bath through the door"},
+  {"src": "assets/album/large/08-paper-and-panelling.jpg", "thumb": "assets/album/thumb/08-paper-and-panelling.jpg", "w": 900, "h": 1600, "title": "Paper and panelling", "place": "Pattern matched around the door frame", "alt": "Green floral wallpaper meeting sage panelling and a white door frame"},
+  {"src": "assets/album/large/09-the-pattern.jpg", "thumb": "assets/album/thumb/09-the-pattern.jpg", "w": 900, "h": 1600, "title": "The pattern", "place": "Large floral, matched drop by drop", "alt": "Close view of a green floral wallpaper with large pale flowers, hung across a tall wall"},
+  {"src": "assets/album/large/10-tom-at-work.jpg", "thumb": "assets/album/thumb/10-tom-at-work.jpg", "w": 900, "h": 1600, "title": "Tom at work", "place": "Hanging the last drops at the ceiling line", "alt": "Tom on a tall ladder hanging green floral wallpaper up to a white ceiling and timber beam"},
+  {"src": "assets/album/large/11-into-the-corner.jpg", "thumb": "assets/album/thumb/11-into-the-corner.jpg", "w": 900, "h": 1600, "title": "Into the corner", "place": "Working to a laser line under the beam", "alt": "Tom on a ladder fitting wallpaper into the corner beneath an oak beam"},
+  {"src": "assets/album/large/12-cottage-before.jpg", "thumb": "assets/album/thumb/12-cottage-before.jpg", "w": 2000, "h": 1125, "title": "Cottage, before", "place": "Tired render, old fixings and patch repairs", "alt": "Cottage front before work, with stained white render, old metal fixings and patched areas"},
+  {"src": "assets/album/large/13-cottage-after.jpg", "thumb": "assets/album/thumb/13-cottage-after.jpg", "w": 1600, "h": 900, "title": "Cottage, after", "place": "Soft pink walls, cream windows, pink stable door", "alt": "Finished cottage with soft pink walls, cream windows and slate roofs, set behind a garden and gravel drive"},
+  {"src": "assets/album/large/14-stable-door.jpg", "thumb": "assets/album/thumb/14-stable-door.jpg", "w": 900, "h": 1600, "title": "Stable door", "place": "Brushed by hand to match the walls", "alt": "Pink stable door with four glazed panes, set in a soft pink rendered wall"},
+  {"src": "assets/album/large/15-old-walls.jpg", "thumb": "assets/album/thumb/15-old-walls.jpg", "w": 900, "h": 1600, "title": "Old walls", "place": "Every curve and handprint kept", "alt": "Curved, hand-finished cottage wall painted soft pink, with an old handprint in the render"},
+  {"src": "assets/album/large/16-chimney-breast.jpg", "thumb": "assets/album/thumb/16-chimney-breast.jpg", "w": 900, "h": 1600, "title": "Chimney breast", "place": "Painted in full, plinth picked out", "alt": "Tall curved chimney breast on a cottage gable, freshly painted in pale pink"},
+  {"src": "assets/album/large/17-side-gable.jpg", "thumb": "assets/album/thumb/17-side-gable.jpg", "w": 900, "h": 1600, "title": "Side gable", "place": "Finished down to the plinth line", "alt": "Side gable of a pink cottage with cream windows above a gravel drive"}
 ];

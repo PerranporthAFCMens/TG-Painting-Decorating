@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tom Goodman · Painting &amp; Decorating</title>
-  <meta name="claude:search" content="Home page design for a high-end painting and decorating studio. A floating switcher flicks the whole page between three brand colourways: Heritage Green, Midnight and Champagne, and Tobacco and Ochre. Calm, photo-led layout: centred serif header, light menu bar, full-width picture, one quiet line, then picture grids with short captions. Rooms are painted illustrations in each colourway until photography arrives.">
+  <meta name="claude:search" content="Home page design for a high-end painting and decorating studio. A floating switcher flicks the whole page between three brand colourways: Heritage Green, Midnight and Champagne, and Tobacco and Ochre. Calm, photo-led layout: centred serif header, light menu bar, a full-width slideshow of Tom's own photographs, picture grids with short captions, and a link to a flick-through album.">
   <meta name="description" content="Fine decorating for exceptional homes and spaces. Specialist painting and decorating for private homes, hotels, restaurants, offices and retail.">
   <script>
     // Apply the saved or linked style before first paint, so the page never flashes.
@@ -210,15 +210,15 @@
 <main>
 
   <!-- Full-width picture, slowly changing -->
-  <section class="hero" aria-roledescription="carousel" aria-label="Painted rooms">
-    <div class="hero__slide is-on" data-caption="Drawing room, walls and panelling">
-      <div class="ph" style="--wall:var(--primary)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a panelled drawing room"><use href="#s-panel"/></svg></div>
+  <section class="hero" aria-roledescription="carousel" aria-label="Recent work">
+    <div class="hero__slide is-on" data-caption="Cottage exterior, soft pink">
+      <div class="ph"><img src="assets/album/large/13-cottage-after.jpg" width="1600" height="900" alt="Finished cottage with soft pink walls, cream windows and slate roofs, set behind a garden and gravel drive"></div>
     </div>
-    <div class="hero__slide" data-caption="Hallway, arch and joinery">
-      <div class="ph" style="--wall:var(--secondary)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a hallway with an arched opening"><use href="#s-arch"/></svg></div>
+    <div class="hero__slide" data-caption="Bedroom with a sea view">
+      <div class="ph"><img src="assets/album/large/01-bedroom-with-a-sea-view.jpg" width="1600" height="900" alt="Bedroom with deep blue walls, a white vaulted ceiling and a wide window looking out to sea" loading="lazy"></div>
     </div>
-    <div class="hero__slide" data-caption="Hand-painted kitchen">
-      <div class="ph" style="--wall:var(--accent)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a hand-painted kitchen"><use href="#s-kitchen"/></svg></div>
+    <div class="hero__slide" data-caption="Gable end, blue to the apex">
+      <div class="ph"><img src="assets/album/large/02-gable-end.jpg" width="1600" height="900" alt="Deep blue gable wall rising to the apex of a vaulted ceiling, with a window over the sea" loading="lazy"></div>
     </div>
     <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Previous picture"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
     <button class="hero__arrow hero__arrow--next" type="button" aria-label="Next picture"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
@@ -237,7 +237,7 @@
       <div class="block__head"><h2>Our Work</h2></div>
       <div class="grid grid--4">
         <a class="card" href="#contact" id="residential">
-          <div class="ph" style="--wall:var(--primary)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-panel"/></svg></div>
+          <div class="ph"><img src="assets/album/large/04-bedside-wall.jpg" width="1600" height="900" alt="Deep blue bedroom wall with two wall lights" loading="lazy"></div>
           <h3>Interior Decorating</h3>
           <span class="meta">Walls, ceilings &amp; joinery</span>
           <p>Every surface filled, sanded and primed by hand, then finished to a flawless, even sheen.</p>
@@ -255,13 +255,13 @@
           <p>Kitchens, dressers and built-in joinery brought back to life in a hard-wearing, hand-brushed finish.</p>
         </a>
         <a class="card" href="#contact">
-          <div class="ph" style="--wall:var(--primary)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-paper"/></svg></div>
+          <div class="ph"><img src="assets/album/large/09-the-pattern.jpg" width="900" height="1600" alt="Green floral wallpaper hung across a tall wall" loading="lazy"></div>
           <h3>Wallpaper Hanging</h3>
           <span class="meta">Papers, murals &amp; grasscloth</span>
           <p>Hand-printed papers and murals, matched and hung with precision.</p>
         </a>
         <a class="card" href="#contact">
-          <div class="ph" style="--wall:var(--primary)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-facade"/></svg></div>
+          <div class="ph"><img src="assets/album/large/14-stable-door.jpg" width="900" height="1600" alt="Pink stable door set in a soft pink rendered wall" loading="lazy"></div>
           <h3>Exteriors</h3>
           <span class="meta">Doors, render &amp; timber</span>
           <p>Front doors, render and timber protected with breathable, long-lasting systems suited to the coast.</p>
@@ -295,17 +295,17 @@
     <div class="container">
       <div class="block__head"><h2>Recent Projects</h2><a class="quiet-link" href="#contact">Ask about a project</a></div>
       <div class="grid grid--3">
+        <a class="card" href="album.html">
+          <div class="ph"><img src="assets/album/large/05-dressing-room.jpg" width="900" height="1600" alt="Narrow dressing room with soft white walls, oak wardrobes and a window at the end" loading="lazy"></div>
+          <h3>Sea-View Bedroom Suite</h3><span class="meta">Residential</span><p>Main bedroom in deep blue under a white vaulted ceiling, with a dressing room in soft white beside oak joinery.</p>
+        </a>
         <figure class="card">
-          <div class="ph" style="--wall:var(--secondary)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-panel"/></svg></div>
-          <figcaption><h3>Georgian Townhouse</h3><span class="meta">Residential</span><p>Drawing room, hall and stairs, with panelling picked out in two tones.</p></figcaption>
+          <div class="ph"><img src="assets/album/large/08-paper-and-panelling.jpg" width="900" height="1600" alt="Green floral wallpaper meeting sage panelling and a white door frame" loading="lazy"></div>
+          <figcaption><h3>Wallpapered Bedroom</h3><span class="meta">Wallpaper &amp; panelling</span><p>Bold floral paper hung to the apex above sage tongue-and-groove panelling.</p></figcaption>
         </figure>
         <figure class="card">
-          <div class="ph" style="--wall:var(--primary)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-hotel"/></svg></div>
-          <figcaption><h3>Boutique Hotel</h3><span class="meta">Hospitality</span><p>Twelve bedrooms decorated in phases, keeping the hotel open throughout.</p></figcaption>
-        </figure>
-        <figure class="card">
-          <div class="ph" style="--wall:var(--accent)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-facade"/></svg></div>
-          <figcaption><h3>Coastal House</h3><span class="meta">Exterior</span><p>Front door, sashes and render, prepared to stand up to salt air.</p></figcaption>
+          <div class="ph"><img src="assets/album/large/15-old-walls.jpg" width="900" height="1600" alt="Curved, hand-finished cottage wall painted soft pink" loading="lazy"></div>
+          <figcaption><h3>Country Cottage</h3><span class="meta">Exterior</span><p>Old render prepared and the whole cottage repainted in soft pink, with a hand-painted stable door.</p></figcaption>
         </figure>
         <figure class="card">
           <div class="ph" style="--wall:var(--primary)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-dining"/></svg></div>
@@ -329,13 +329,13 @@
   <section class="block" id="album">
     <div class="container teaser">
       <a class="teaser__stack" href="album.html" tabindex="-1" aria-hidden="true">
-        <span class="teaser__print" style="--tilt:-7deg;--x:-18%"><span class="ph" style="--wall:var(--secondary)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><use href="#s-arch"/></svg></span></span>
-        <span class="teaser__print" style="--tilt:5deg;--x:16%"><span class="ph" style="--wall:var(--accent)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><use href="#s-kitchen"/></svg></span></span>
-        <span class="teaser__print" style="--tilt:-1.5deg;--x:0%"><span class="ph" style="--wall:var(--primary)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><use href="#s-panel"/></svg></span></span>
+        <span class="teaser__print" style="--tilt:-7deg;--x:-18%"><span class="ph"><img src="assets/album/thumb/03-bedroom-and-landing.jpg" alt=""></span></span>
+        <span class="teaser__print" style="--tilt:5deg;--x:16%"><span class="ph"><img src="assets/album/thumb/05-dressing-room.jpg" alt=""></span></span>
+        <span class="teaser__print" style="--tilt:-1.5deg;--x:0%"><span class="ph"><img src="assets/album/thumb/01-bedroom-with-a-sea-view.jpg" alt=""></span></span>
       </a>
       <div>
         <h2>The Album</h2>
-        <p>Turn the pages of a book of Tom's work, from panelled drawing rooms and hand-painted kitchens to hotel bedrooms and front doors.</p>
+        <p>Turn the pages of a book of Tom's work, from a sea-view bedroom and hand-hung wallpaper to a cottage brought back to life, before and after.</p>
         <a class="quiet-link" href="album.html">Open the album</a>
       </div>
     </div>
@@ -346,7 +346,7 @@
   <!-- About -->
   <section class="block" id="about">
     <div class="container about">
-      <div class="ph" style="--wall:var(--primary)"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-arch"/></svg></div>
+      <div class="ph ph--portrait"><img src="assets/album/large/10-tom-at-work.jpg" width="900" height="1600" alt="Tom on a tall ladder hanging green floral wallpaper up to the ceiling" loading="lazy" style="object-position:50% 30%"></div>
       <div>
         <h2>About Tom</h2>
         <p>Tom Goodman is a painter and decorator for fine private homes and considered commercial spaces. The preparation is meticulous, the lines are clean, and your home or business is treated with respect from the first dust sheet to the last.</p>
