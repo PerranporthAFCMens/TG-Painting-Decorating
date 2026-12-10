@@ -40,6 +40,8 @@
 
   // Hero: a quiet slideshow. Pauses on hover and when motion is reduced.
   var slides = Array.prototype.slice.call(document.querySelectorAll('.hero__slide'));
+  if (slides.length) initHero();
+  function initHero() {
   var dotsWrap = document.querySelector('.hero__dots');
   var caption = document.querySelector('.hero__caption');
   var current = 0, timer = null;
@@ -68,6 +70,7 @@
   hero.addEventListener('mouseenter', function () { clearInterval(timer); });
   hero.addEventListener('mouseleave', restart);
   show(0); restart();
+  }
 
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav');

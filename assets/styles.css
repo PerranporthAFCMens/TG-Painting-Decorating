@@ -190,6 +190,22 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 .about p { color: var(--text-muted); max-width: 32em; }
 .about .quiet-link { display: inline-block; margin-top: 12px; }
 
+/* ---------- The album teaser: a loose stack of prints ---------- */
+.teaser { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.teaser h2 { font-size: clamp(28px, 2.4vw, 36px); margin-bottom: 20px; }
+.teaser p { color: var(--text-muted); max-width: 32em; }
+.teaser .quiet-link { display: inline-block; margin-top: 12px; }
+.teaser__stack { position: relative; display: block; aspect-ratio: 5 / 4; }
+.teaser__print {
+  position: absolute; left: 17%; top: 14%; width: 66%; aspect-ratio: 4 / 3;
+  padding: 2%; background: #FBFAF6;
+  box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 14px 30px -12px rgba(0,0,0,.35);
+  transform: translateX(var(--x)) rotate(var(--tilt));
+  transition: transform var(--dur-slow) var(--ease);
+}
+.teaser__print .ph { width: 100%; height: 100%; }
+.teaser__stack:hover .teaser__print { transform: translateX(calc(var(--x) * 1.35)) rotate(calc(var(--tilt) * 1.4)); }
+
 /* ---------- Pale band above the footer ---------- */
 .band { background: var(--surface-alt); text-align: center; padding: clamp(64px, 7vw, 96px) var(--gutter); transition: background var(--dur-slow) var(--ease); }
 .band__eyebrow { display: block; font: 500 12px/1 var(--font-body); letter-spacing: .26em; text-transform: uppercase; color: var(--text); }
@@ -260,7 +276,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
     background: var(--surface-alt); border-top: 1px solid var(--border);
   }
   .grid--3 { grid-template-columns: repeat(2, 1fr); }
-  .about { grid-template-columns: 1fr; }
+  .about, .teaser { grid-template-columns: 1fr; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
