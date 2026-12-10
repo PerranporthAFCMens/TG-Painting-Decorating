@@ -74,6 +74,27 @@
   transform: rotate(var(--tilt, 0deg));
 }
 .print img, .print .ph { display: block; width: 100%; height: 100%; object-fit: cover; }
+button.print { border: 0; font: inherit; cursor: zoom-in; transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease); }
+button.print:hover { transform: rotate(var(--tilt, 0deg)) scale(1.03); box-shadow: 0 2px 4px rgba(0,0,0,.14), 0 18px 34px -12px rgba(0,0,0,.42); z-index: 3; }
+
+/* Scrapbook pages: loose prints, each held by corners or a strip of tape. */
+.page--scrap { cursor: pointer; }
+.scrap__head { position: absolute; left: 7%; right: 7%; top: 4.5%; }
+.scrap__head h2 { margin-top: 8px; font-size: clamp(20px, 2vw, 28px); }
+.print--scrap { position: absolute; width: auto; aspect-ratio: var(--ar); padding: 1.6%; z-index: 1; }
+.print--scrap + .scrap__cap + .print--scrap { z-index: 2; }
+.scrap__cap { position: absolute; margin: 0; font-size: 12.5px; line-height: 1.35; color: var(--text-muted); transform: rotate(-0.6deg); }
+.scrap__cap .cap__title { display: inline; font-size: 17px; }
+.scrap__cap .cap__place { display: inline; margin: 0; font-size: 12.5px; }
+.scrap__cap .cap__place::before { content: "· "; }
+.print.print--tape::after {
+  inset: auto; left: 50%; top: -10px; width: 34%; height: 22px; transform: translateX(-50%) rotate(-3deg);
+  background: color-mix(in srgb, var(--metal) 45%, rgba(255,255,255,.55));
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent 0);
+}
+.page--scrap .folio { bottom: 3.5%; }
+
 /* Photo corners, as in an old album. */
 .print::after {
   content: ""; position: absolute; inset: -5px; pointer-events: none;
@@ -87,11 +108,6 @@
 .page figcaption, .sheet figcaption { margin-top: 22px; text-align: center; }
 .cap__title { display: block; font: italic 400 21px/1.2 var(--font-display); color: var(--text); }
 .cap__place { display: block; margin-top: 4px; font-size: 13.5px; color: var(--text-muted); }
-.cap__zoom {
-  margin-top: 8px; padding: 0 0 2px; background: none; border: 0; border-bottom: 1px solid var(--border);
-  font: 400 12.5px/1 var(--font-body); color: var(--text-muted); cursor: pointer;
-}
-.cap__zoom:hover { color: var(--text); border-color: var(--text); }
 .folio { position: absolute; bottom: 4.5%; font: 500 11px/1 var(--font-body); letter-spacing: .2em; color: var(--text-muted); }
 .face--front .folio { right: 7%; }
 .face--back .folio { left: 7%; }

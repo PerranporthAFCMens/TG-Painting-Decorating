@@ -72,11 +72,6 @@
   show(0); restart();
   }
 
-  // Short silent clips: hold still on the poster frame when motion is reduced.
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
-  }
-
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav');
   toggle.addEventListener('click', function () {
