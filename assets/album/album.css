@@ -39,7 +39,7 @@
 
 /* Covers: clothbound in the main brand colour, with the seal and a double keyline. */
 .page--cover {
-  background: var(--primary); color: var(--metal);
+  background: var(--cover, var(--primary)); color: var(--metal);
   box-shadow: 0 24px 60px -20px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.04);
   transition: background var(--dur-slow) var(--ease);
 }
@@ -54,7 +54,7 @@
 .cover__seal { width: 26%; aspect-ratio: 1; }
 .cover__seal svg { width: 100%; height: 100%; fill: currentColor; }
 .cover__seal--small { position: absolute; left: 50%; top: 50%; width: 12%; transform: translate(-50%, -50%); opacity: .7; }
-.cover__name { margin-top: 10px; font: 500 clamp(26px, 3vw, 42px)/1 var(--font-display); color: var(--on-primary); letter-spacing: .01em; }
+.cover__name { margin-top: 10px; font: 500 clamp(26px, 3vw, 42px)/1 var(--font-display); color: var(--cover-text, var(--on-primary)); letter-spacing: .01em; }
 .cover__title { font: 500 12px/1 var(--font-body); letter-spacing: .34em; text-transform: uppercase; }
 .cover__hint { position: absolute; bottom: 22px; font: italic 400 16px/1 var(--font-display); color: var(--on-dark-muted); opacity: .8; }
 
@@ -156,7 +156,7 @@ button.print:hover { transform: rotate(var(--tilt, 0deg)) scale(1.03); box-shado
 /* ---------- Larger view ---------- */
 .viewer {
   width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
-  background: color-mix(in srgb, var(--text) 94%, transparent); color: #fff;
+  background: rgba(20, 22, 26, .97); color: #fff;
 }
 .viewer::backdrop { background: transparent; }
 .viewer[open] { display: grid; place-items: center; }
@@ -182,3 +182,10 @@ button.print:hover { transform: rotate(var(--tilt, 0deg)) scale(1.03); box-shado
 @media (prefers-reduced-motion: reduce) {
   .book, .leaf { transition: none !important; }
 }
+
+/* Midnight style: the room is dark, but the album's pages stay pale paper. */
+[data-theme="B"] .page--paper {
+  --text: #1A1C20; --text-muted: #555A60; --border: #B8B3A8;
+  background-color: #F5F3EE; color: var(--text);
+}
+[data-theme="B"] .print::after { --c: #1F2A3A; }

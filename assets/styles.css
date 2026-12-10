@@ -20,18 +20,20 @@
 }
 
 [data-theme="B"] {
-  /* Option B · Midnight & Champagne */
-  --bg:            #F5F3EE; /* Porcelain */
-  --surface-alt:   #E6E3DC; /* Mist */
-  --surface-tint:  #CFCAC0; /* Pebble */
-  --border:        #B8B3A8; /* Keyline */
-  --text:          #1A1C20; /* Ink */
-  --text-muted:    #555A60; /* Slate */
-  --primary:       #1F2A3A; /* Midnight */
-  --accent:        #8A4A35; /* Clay */
-  --secondary:     #56655A; /* Sage */
+  /* Option B · Midnight & Champagne: midnight ground, light text, champagne detail */
+  --bg:            #1F2A3A; /* Midnight */
+  --surface-alt:   #273448; /* Midnight, lifted (menu bar, bands) */
+  --surface-tint:  #33425A;
+  --border:        #46556B; /* Keyline on midnight */
+  --text:          #F5F3EE; /* Porcelain */
+  --text-muted:    #C3C7CC; /* Mist */
+  --primary:       #B9A47C; /* Champagne: logo, buttons */
+  --accent:        #D69F86; /* Clay, lightened for focus rings */
+  --secondary:     #8FA394; /* Sage, lightened */
   --metal:         #B9A47C; /* Champagne */
   --on-dark-muted: #C8CACC;
+  --cover:         #151D29; /* album cover, deeper than the page */
+  --cover-text:    #F5F3EE;
 }
 
 [data-theme="C"] {

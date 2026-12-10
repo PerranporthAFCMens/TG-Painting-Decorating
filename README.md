@@ -7,7 +7,7 @@ Static website for Tom Goodman Painting & Decorating.
 `index.html` is the first page. Its layout is calm and picture-led: a centred name, a light menu bar, a full-width slideshow, one quiet line of text, then grids of pictures with short captions, a pale "Book a visit" band and a plain footer. It can show all three colourways:
 
 - **A** Heritage Green (default)
-- **B** Midnight & Champagne
+- **B** Midnight & Champagne (midnight blue background, light text, champagne details; album pages stay pale paper)
 - **C** Tobacco & Ochre
 
 Use the switcher in the bottom-right corner, press `1`, `2` or `3`, or link straight to a style with `?style=B`. The choice is remembered in the browser.
