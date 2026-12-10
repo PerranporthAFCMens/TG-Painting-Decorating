@@ -4,13 +4,15 @@
 Usage:
     python3 tools/prepare_photos.py selection.json
 
-selection.json lists the chosen photos in album order:
+selection.json lists the chosen photos in album order. Photos with the same
+"job" share scrapbook pages, and the job name heads its first page:
 
     {
       "source": "/path/to/originals",
       "photos": [
         {"file": "IMG_1234.jpg", "title": "Drawing room",
-         "place": "Georgian townhouse", "alt": "Deep green panelled drawing room"}
+         "place": "Georgian townhouse", "alt": "Deep green panelled drawing room",
+         "job": "Georgian townhouse", "kind": "Residential"}
       ]
     }
 
@@ -68,6 +70,8 @@ def main(selection_path):
             "title": p["title"],
             "place": p.get("place", ""),
             "alt": p.get("alt", p["title"]),
+            "job": p.get("job", ""),
+            "kind": p.get("kind", ""),
         })
         print(f"{name}  {w}x{h}")
     body = ",\n".join("  " + json.dumps(e, ensure_ascii=False) for e in entries)
