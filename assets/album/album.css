@@ -310,3 +310,20 @@ html.album-open { overflow: hidden; }
 #album.is-full .album__controls button:hover { border-color: #fff; }
 #album.is-full .album__controls button:disabled { opacity: .25; }
 #album.is-full .album__status { color: rgba(255,255,255,.75); }
+
+/* ---------- Link to, and page of, photographs only ---------- */
+.album__all { text-align: center; margin-top: 18px; }
+#album .album__all .quiet-link { color: var(--on-primary); border-color: var(--metal); }
+#album.is-full .album__all { display: none; }
+.photos__back { margin-top: 18px; }
+.photos { padding-bottom: clamp(64px, 7vw, 104px); }
+.photos__job { padding: clamp(28px, 3vw, 44px) 0; border-top: 1px solid var(--border); }
+.photos__head { text-align: center; margin-bottom: clamp(20px, 2vw, 28px); }
+.photos__head .eyebrow { color: var(--accent); }
+.photos__head h2 { margin-top: 6px; font: 400 clamp(30px, 3vw, 42px)/1.1 var(--font-script); color: var(--primary); }
+.photos__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 42vw), 1fr)); gap: 28px 20px; }
+.photos__grid button { display: block; width: 100%; padding: 0; background: none; border: 0; cursor: zoom-in; color: inherit; text-align: center; }
+.photos__pic { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--surface-alt); }
+.photos__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+.photos__grid button:hover .photos__pic img { transform: scale(1.03); }
+.photos__grid .cap__title { display: block; margin-top: 10px; font: 400 clamp(19px, 1.5vw, 23px)/1.15 var(--font-script); color: var(--text); }
