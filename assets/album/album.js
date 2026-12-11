@@ -1,12 +1,11 @@
 /* The Album: a hardback book of Tom's photographs.
    Wide screens get a two-page spread whose pages turn; narrow screens get
    the same pages one at a time. Both are built from window.TG_ALBUM
-   (assets/album/photos.js), along with a contents grid and a larger view. */
+   (assets/album/photos.js), along with a full-screen mode and a larger view. */
 (function () {
   var photos = window.TG_ALBUM || [];
   var book = document.querySelector('.book');
   var deck = document.querySelector('.deck__track');
-  var grid = document.querySelector('.contents__grid');
   var viewer = document.querySelector('.viewer');
   var wide = window.matchMedia('(min-width: 900px)');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,7 +47,7 @@
   faces.push('<div class="page page--paper page--intro"><div>' +
     '<span class="eyebrow">Painter &amp; Decorator</span>' +
     '<h2>Rooms we have painted</h2>' +
-    '<p>A few of the homes, hotels and spaces Tom has prepared and finished. Turn the pages, or choose one from the contents below.</p>' +
+    '<p>A few of the homes, hotels and spaces Tom has prepared and finished. Turn the pages to look through, and tap a photo to see it larger.</p>' +
     '</div></div>');
   // Scrapbook pages: each job's photos, two to a page, laid out loosely.
   // Slots are in % of the page: left and width of its width, top of its height.
@@ -253,17 +252,38 @@
     px = null;
   });
 
-  // ---------- Contents ----------
-  grid.innerHTML = photos.map(function (p, i) {
-    return '<li><button type="button" data-goto="' + i + '" aria-label="Go to photograph ' + (i + 1) + ', ' + esc(p.title) + '">' +
-      '<span class="thumb">' + picture(p, 'thumb') + '</span><span class="thumb__num">' + (i + 1) + '</span></button></li>';
-  }).join('');
-  grid.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-goto]');
-    if (!b) return;
-    var i = +b.dataset.goto;
-    document.getElementById('album').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    if (wide.matches) bookShowPhoto(i); else deckShowPhoto(i);
+  // ---------- Full screen ----------
+  // On the page the album is a closed book. Tap it (or any photo in it) and it
+  // opens to fill the screen, like the enlarged photo, with the pages turning
+  // inside it. A tap on a photo there enlarges that photo.
+  var album = document.getElementById('album');
+  var closeBtn = album.querySelector('[data-full-close]');
+  function isFull() { return album.classList.contains('is-full'); }
+  function enterFull() {
+    if (isFull()) return;
+    album.classList.add('is-full');
+    document.documentElement.classList.add('album-open');
+    closeBtn.hidden = false;
+    if (wide.matches ? cur === 0 : pcur === 0) { wide.matches ? turnTo(1) : deckGo(1); }
+    closeBtn.focus({ preventScroll: true });
+  }
+  function exitFull() {
+    if (!isFull()) return;
+    album.classList.remove('is-full');
+    document.documentElement.classList.remove('album-open');
+    closeBtn.hidden = true;
+  }
+  closeBtn.addEventListener('click', exitFull);
+  album.addEventListener('click', function (e) {
+    if (isFull() || !e.target.closest('.book, .pbook')) return;
+    e.preventDefault(); e.stopPropagation();
+    enterFull();
+  }, true);
+  album.addEventListener('touchend', function (e) {
+    if (!isFull() && e.target.closest('.book, .pbook')) e.stopPropagation();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isFull() && !viewer.open) exitFull();
   });
 
   // ---------- Larger view ----------
