@@ -304,3 +304,48 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Colour (Dec 2026) ----------
+   Adam found the all-pale page too quiet and an all-dark page too heavy,
+   so colour comes in bands: the menu bar, the opening line, the album,
+   the booking band and the footer each take a brand colour, while the
+   photo grids stay on the light ground so the pictures lead. */
+.menubar { background: var(--primary); }
+.menubar .nav a, .menubar .menubar__cta { color: var(--on-primary); }
+.menubar .menubar__cta { border: 1px solid color-mix(in srgb, var(--metal) 80%, transparent); padding: 9px 16px; }
+.menubar .menubar__cta:hover { background: var(--metal); border-color: var(--metal); color: var(--primary); }
+.nav-toggle { color: var(--on-primary); }
+
+.statement { background: var(--primary); color: var(--on-primary); position: relative; }
+.statement h1 { color: var(--on-primary); }
+.statement h1::after { content: ""; display: block; width: 64px; margin: 22px auto 0; border-top: 1px solid var(--metal); border-bottom: 1px solid var(--metal); height: 3px; }
+.statement + .block { padding-top: clamp(56px, 6vw, 88px); }
+
+.block__head h2, .about h2 { color: var(--primary); }
+.card h3 { color: var(--primary); }
+.card .meta { color: var(--accent); }
+.quiet-link { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.quiet-link:hover { color: var(--primary); border-color: var(--primary); }
+
+#projects { background: color-mix(in srgb, var(--secondary) 16%, var(--bg)); }
+
+#album { background: var(--secondary); color: var(--on-primary); padding: clamp(64px, 7vw, 104px) 0; }
+#album h2 { color: var(--on-primary); }
+#album p { color: var(--on-dark-muted); }
+#album .quiet-link { color: var(--on-primary); border-color: var(--metal); }
+#album .quiet-link:hover { color: var(--metal); }
+
+#about { padding-top: clamp(64px, 7vw, 104px); }
+
+.band { background: var(--accent); }
+.band__eyebrow { color: var(--on-primary); }
+.band p { color: color-mix(in srgb, var(--on-primary) 85%, transparent); }
+.band .btn { color: var(--on-primary); border-color: var(--on-primary); }
+.band .btn:hover { background: var(--on-primary); border-color: var(--on-primary); color: var(--accent); }
+
+.footer { background: var(--primary); color: var(--on-dark-muted); }
+.footer h4 { color: var(--metal); }
+.footer a:hover { color: var(--on-primary); }
+.footer .logo { color: var(--metal); }
+.footer__base { border-top-color: color-mix(in srgb, var(--on-dark-muted) 30%, transparent); }
+.nav.is-open { background: var(--primary); border-top-color: color-mix(in srgb, var(--on-primary) 20%, transparent); }
