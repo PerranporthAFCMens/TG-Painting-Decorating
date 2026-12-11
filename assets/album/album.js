@@ -30,8 +30,7 @@
       '<use href="#' + esc(p.scene) + '"/></svg></span>';
   }
   function print(p, i) {
-    var tilt = [-0.7, 0.5, 0.9, -0.4][i % 4];
-    return '<button type="button" class="print" style="--ar:' + ratio(p).toFixed(4) + ';--tilt:' + tilt + 'deg" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'large') + '</button>';
+    return '<button type="button" class="print" style="--ar:' + ratio(p).toFixed(4) + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'large') + '</button>';
   }
   function caption(p) {
     return '<figcaption><span class="cap__title">' + esc(p.title) + '</span>' +
@@ -55,15 +54,31 @@
   // Slots are in % of the page: left and width of its width, top of its height.
   // A page is 4:5, so a print's height in % of the page height is w / ar / 1.25.
   function isLand(p) { return ratio(p) >= 1; }
+  // Clean layout: prints sit square to the page, centred, with even margins.
+  // Two prints share a page side by side when both are portrait, otherwise stacked.
+  var CAP = 9, GAP = 3;
+  function hOf(p, w) { return w / ratio(p) / 1.25; }
   function slotsFor(group, titled) {
-    var s = titled ? 17 : 7;
+    var top = titled ? 22.5 : 7, bottom = 89, avail = bottom - top, k, out;
     if (group.length === 1) {
-      return isLand(group[0]) ? [{ l: 8, t: s + 12, w: 84 }] : [{ l: 25, t: s, w: 50 }];
+      var w1 = isLand(group[0]) ? 80 : 54, h1 = hOf(group[0], w1);
+      k = Math.min(1, avail / (h1 + CAP)); w1 *= k; h1 *= k;
+      return [{ l: (100 - w1) / 2, t: top + (avail - h1 - CAP) / 2, w: w1, h: h1 }];
     }
-    var a = isLand(group[0]), b = isLand(group[1]);
-    if (a && b) return [{ l: 5, t: s, w: 70 }, { l: 25, t: s + 40, w: 70 }];
-    if (!a && !b) return [{ l: 5, t: s, w: 42 }, { l: 53, t: s + 8, w: 42 }];
-    return [{ l: 5, t: s, w: 62 }, { l: 58, t: s + 21, w: 36 }]; // landscape first, portrait tucked under
+    var a = group[0], b = group[1];
+    if (!isLand(a) && !isLand(b)) {
+      var w = 39, h = Math.max(hOf(a, w), hOf(b, w));
+      k = Math.min(1, avail / (h + CAP)); w *= k;
+      var t2 = top + (avail - h * k - CAP) / 2;
+      out = [{ l: 50 - 3 - w, t: t2, w: w }, { l: 53, t: t2, w: w }];
+      out.forEach(function (o, i) { o.h = hOf(group[i], o.w); o.t = t2 + (h * k - o.h); });
+      return out;
+    }
+    var wa = isLand(a) ? 80 : 34, wb = isLand(b) ? 80 : 34;
+    var ha = hOf(a, wa), hb = hOf(b, wb), tot = ha + CAP + GAP + hb + CAP;
+    k = Math.min(1, avail / tot); wa *= k; wb *= k; ha *= k; hb *= k;
+    var t0 = top + (avail - (ha + CAP + GAP + hb + CAP)) / 2;
+    return [{ l: (100 - wa) / 2, t: t0, w: wa, h: ha }, { l: (100 - wb) / 2, t: t0 + ha + CAP + GAP, w: wb, h: hb }];
   }
   var pages = [];
   var jobs = [];
@@ -84,7 +99,6 @@
       pages.push({ job: j === 0 ? job : null, items: items.slice(j, j + 2) });
     }
   });
-  var tilts = [-2.2, 1.6, -1.1, 2.4, -1.8, 0.9];
   pages.forEach(function (pg, n) {
     var group = pg.items.map(function (i) { return photos[i]; });
     var slots = slotsFor(group, !!pg.job);
@@ -92,12 +106,11 @@
     if (pg.job) html += '<header class="scrap__head"><span class="eyebrow">' + esc(pg.job.kind) + '</span><h2>' + esc(pg.job.name) + '</h2></header>';
     pg.items.forEach(function (i, k) {
       var p = photos[i], sl = slots[k];
-      var h = sl.w / ratio(p) / 1.25;
-      var style = 'left:' + sl.l + '%;top:' + sl.t + '%;width:' + sl.w + '%;--ar:' + ratio(p).toFixed(4) + ';--tilt:' + tilts[(i + k) % tilts.length] + 'deg';
-      var hold = (i % 3 === 1) ? ' print--tape' : '';
-      html += '<button type="button" class="print print--scrap' + hold + '" style="' + style + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'large') + '</button>';
-      html += '<p class="scrap__cap" style="left:' + sl.l + '%;top:' + (sl.t + h + 2.2).toFixed(1) + '%;width:' + sl.w + '%"><span class="cap__title">' + esc(p.title) + '</span>' +
-        (p.place ? ' <span class="cap__place">' + esc(p.place) + '</span>' : '') + '</p>';
+      var style = 'left:' + sl.l.toFixed(2) + '%;top:' + sl.t.toFixed(2) + '%;width:' + sl.w.toFixed(2) + '%;--ar:' + ratio(p).toFixed(4);
+      html += '<button type="button" class="print print--scrap" style="' + style + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'large') + '</button>';
+      var pad = group.length === 2 && !isLand(group[0]) && !isLand(group[1]) ? 1 : 4;
+      html += '<p class="scrap__cap" style="left:' + (sl.l - pad).toFixed(2) + '%;top:' + (sl.t + sl.h + 1.6).toFixed(2) + '%;width:' + (sl.w + 2 * pad).toFixed(2) + '%"><span class="cap__title">' + esc(p.title) + '</span>' +
+        (p.place ? '<span class="cap__place">' + esc(p.place) + '</span>' : '') + '</p>';
     });
     html += '<span class="folio">' + (n + 1) + '</span></div>';
     faces.push(html);

@@ -182,3 +182,38 @@ button.print:hover { transform: rotate(var(--tilt, 0deg)) scale(1.03); box-shado
 @media (prefers-reduced-motion: reduce) {
   .book, .leaf { transition: none !important; }
 }
+
+/* ---------- A neater, more finished album (Dec 2026) ----------
+   Prints sit square and evenly spaced on the page, each in a fine
+   ivory mount with a hairline brass keyline, and captions are written
+   in a copperplate hand above a small spaced caption line. */
+:root { --font-script: "Pinyon Script", "Cormorant Garamond", Georgia, serif; }
+.print { transform: none; padding: 2.4%; background: #FDFCF8;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.08), 0 14px 30px -18px rgba(0,0,0,.45); }
+.print::after { inset: 1.2%; background: none; border: 1px solid color-mix(in srgb, var(--metal) 55%, transparent); }
+.print.print--tape::after { display: none; }
+button.print:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 2px 4px rgba(0,0,0,.1), 0 22px 40px -18px rgba(0,0,0,.5); }
+.print--scrap { padding: 2%; }
+
+.scrap__head { left: 0; right: 0; top: 5.5%; text-align: center; }
+.scrap__head .eyebrow { color: var(--accent); }
+.scrap__head h2 { margin-top: 6px; font: 400 clamp(30px, 3vw, 42px)/1.1 var(--font-script); color: var(--primary); }
+.scrap__head::after { content: ""; display: block; width: 44px; height: 3px; margin: 10px auto 0;
+  border-top: 1px solid var(--metal); border-bottom: 1px solid var(--metal); }
+
+.scrap__cap { transform: none; text-align: center; }
+.scrap__cap .cap__title, .page figcaption .cap__title, .sheet figcaption .cap__title {
+  display: block; font: 400 clamp(20px, 1.7vw, 26px)/1.15 var(--font-script); color: var(--text); }
+.scrap__cap .cap__place, .page figcaption .cap__place, .sheet figcaption .cap__place {
+  display: block; margin-top: 3px; font: 400 10.5px/1.4 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); }
+.scrap__cap .cap__place::before { content: none; }
+.viewer .cap__title { font-family: var(--font-script); font-size: 28px; }
+.page--scrap .folio { left: 0; right: 0; text-align: center; font: italic 400 14px/1 var(--font-display); letter-spacing: 0; }
+
+/* The album page shares id="album" with the home page band; keep its pages dark-on-paper. */
+#album .page h2 { color: var(--text); }
+#album .page .scrap__head h2 { color: var(--primary); }
+#album .page p { color: var(--text-muted); }
+/* Phone deck sits straight on the coloured band: light captions. */
+#album .sheet figcaption .cap__title { color: var(--on-primary); }
+#album .sheet figcaption .cap__place, #album .sheet .folio { color: var(--on-dark-muted); }
