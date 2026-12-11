@@ -291,7 +291,7 @@ html.album-open { overflow: hidden; }
   background: #1C1C1A;
   animation: album-in .45s var(--ease);
 }
-@keyframes album-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes album-in { from { opacity: 0; } to { opacity: 1; } }
 .album.is-full .book { width: min(1500px, 100%, calc((100vh - 150px) * 1.6)); }
 .album.is-full .pbook { width: min(100% - 36px, calc((100svh - 160px) * .8), 640px); }
 .album.is-full .album__controls { margin-top: 18px; }
@@ -327,3 +327,17 @@ html.album-open { overflow: hidden; }
 .photos__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
 .photos__grid button:hover .photos__pic img { transform: scale(1.03); }
 .photos__grid .cap__title { display: block; margin-top: 10px; font: 400 clamp(19px, 1.5vw, 23px)/1.15 var(--font-script); color: var(--text); }
+
+/* At rest the pages are laid out flat, without 3D, so photos stay sharp.
+   This draws exactly what the 3D turn ends on. */
+.stage.is-flat { perspective: none; }
+.book.is-flat, .book.is-flat .leaf { transform-style: flat; }
+.book.is-flat .leaf { transform: none; transition: none; }
+.book.is-flat .leaf.is-turned { left: 0; }
+.book.is-flat .face--back { transform: none; }
+.book.is-flat .leaf:not(.is-turned) .face--back,
+.book.is-flat .leaf.is-turned .face--front { visibility: hidden; }
+.book.no-anim .leaf { transition: none !important; }
+.deck.is-flat { perspective: none; }
+.deck.is-flat .pbook, .deck.is-flat .pleaf { transform-style: flat; }
+.deck.is-flat .pboard { transform: none; }

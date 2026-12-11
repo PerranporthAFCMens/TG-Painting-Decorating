@@ -162,14 +162,26 @@
     return (nums.length === 2 ? 'Pages ' + nums[0] + ' and ' + nums[1] : 'Page ' + nums[0]) + ' of ' + pages.length;
   }
   var settleTimer;
+  // Sharpness: browsers draw 3D-turned pages at a lower resolution, which
+  // makes photos look soft. So the 3D is only switched on while a page is
+  // turning; at rest the spread is laid out flat (same look, crisp photos).
+  var stage = book.parentNode;
+  function flatten(on) {
+    if (on === book.classList.contains('is-flat')) return;
+    if (!on) book.classList.add('no-anim');
+    book.classList.toggle('is-flat', on);
+    stage.classList.toggle('is-flat', on);
+    if (!on) { void book.offsetWidth; book.classList.remove('no-anim'); }
+  }
   function turnTo(n) {
     n = Math.max(0, Math.min(L, n));
     if (n === cur) return;
     var moving = n > cur ? cur : n; // the leaf that travels on a single turn
     cur = n;
+    flatten(false);
     layout(moving);
     clearTimeout(settleTimer);
-    settleTimer = setTimeout(function () { layout(-1); }, reduce ? 0 : 950);
+    settleTimer = setTimeout(function () { layout(-1); flatten(true); }, reduce ? 0 : 950);
   }
   prevBtn.addEventListener('click', function () { wide.matches ? turnTo(cur - 1) : deckStep(-1); });
   nextBtn.addEventListener('click', function () { wide.matches ? turnTo(cur + 1) : deckStep(1); });
@@ -230,7 +242,15 @@
     status.textContent = pcur === 0 ? 'Cover' : pcur === 1 ? 'Introduction' :
       n <= pages.length ? 'Page ' + n + ' of ' + pages.length : pcur === pleaves.length - 1 ? 'Back cover' : 'The end';
   }
-  function deckGo(i) { pcur = Math.max(0, Math.min(pleaves.length - 1, i)); pLayout(); }
+  var pTimer, pwrap = deck.parentNode;
+  function deckGo(i) {
+    i = Math.max(0, Math.min(pleaves.length - 1, i));
+    if (i === pcur) return;
+    pwrap.classList.remove('is-flat'); // 3D only while turning, as for the book
+    pcur = i; pLayout();
+    clearTimeout(pTimer);
+    pTimer = setTimeout(function () { pwrap.classList.add('is-flat'); }, reduce ? 0 : 850);
+  }
   function deckStep(d) { deckGo(pcur + d); }
   function deckShowPhoto(i) {
     var pg = 0;
@@ -332,5 +352,7 @@
   wide.addEventListener('change', refresh);
   window.addEventListener('resize', function () { if (!wide.matches) deckStatus(); });
   layout(-1);
+  flatten(true);
+  pwrap.classList.add('is-flat');
   refresh();
 })();
