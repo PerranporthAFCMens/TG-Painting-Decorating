@@ -341,3 +341,9 @@ html.album-open { overflow: hidden; }
 .deck.is-flat { perspective: none; }
 .deck.is-flat .pbook, .deck.is-flat .pleaf { transform-style: flat; }
 .deck.is-flat .pboard { transform: none; }
+
+/* A plain button to open the album, as well as tapping the book itself. */
+.album__open { text-align: center; margin-top: 22px; }
+.album__open .btn { cursor: pointer; }
+#album.is-full .album__open { display: none; }
+.album .book, .album .pbook { -webkit-tap-highlight-color: transparent; }

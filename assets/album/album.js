@@ -301,6 +301,7 @@
     album.classList.add('is-full');
     document.documentElement.classList.add('album-open');
     closeBtn.hidden = false;
+    openBtns(true);
     if (wide.matches ? cur === 0 : pcur === 0) { wide.matches ? turnTo(1) : deckGo(1); }
     closeBtn.focus({ preventScroll: true });
   }
@@ -309,6 +310,10 @@
     album.classList.remove('is-full');
     document.documentElement.classList.remove('album-open');
     closeBtn.hidden = true;
+    openBtns(false);
+  }
+  function openBtns(full) {
+    album.querySelectorAll('[data-full-open]').forEach(function (b) { b.hidden = full; });
   }
   closeBtn.addEventListener('click', exitFull);
   album.addEventListener('click', function (e) {
@@ -316,9 +321,23 @@
     e.preventDefault(); e.stopPropagation();
     enterFull();
   }, true);
+  // On touch screens, open on the tap itself rather than waiting for the
+  // browser's click (iOS Safari does not always send one for a plain page).
+  var ox = null, oy = null;
+  album.addEventListener('touchstart', function (e) {
+    ox = e.touches[0].clientX; oy = e.touches[0].clientY;
+  }, { capture: true, passive: true });
   album.addEventListener('touchend', function (e) {
-    if (!isFull() && e.target.closest('.book, .pbook')) e.stopPropagation();
+    if (isFull() || !e.target.closest('.book, .pbook')) return;
+    e.stopPropagation();
+    var t = e.changedTouches[0];
+    if (ox === null || Math.abs(t.clientX - ox) > 12 || Math.abs(t.clientY - oy) > 12) return; // a scroll, not a tap
+    e.preventDefault(); // no click after this, so it can't turn a page too
+    enterFull();
   }, true);
+  album.querySelectorAll('[data-full-open]').forEach(function (b) {
+    b.addEventListener('click', enterFull);
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && isFull() && !viewer.open) exitFull();
   });
