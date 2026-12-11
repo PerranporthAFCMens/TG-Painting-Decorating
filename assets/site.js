@@ -1,4 +1,9 @@
 (function () {
+  // Fade each photo in once it has loaded (see "Calm loading" in styles.css).
+  Array.prototype.forEach.call(document.querySelectorAll('.ph img'), function (im) {
+    function done() { im.classList.add('is-loaded'); }
+    if (im.complete && im.naturalWidth) done(); else { im.addEventListener('load', done); im.addEventListener('error', done); }
+  });
   // Hero: a quiet slideshow. Pauses on hover and when motion is reduced.
   var slides = Array.prototype.slice.call(document.querySelectorAll('.hero__slide'));
   if (slides.length) initHero();
@@ -20,6 +25,9 @@
     slides.forEach(function (s, j) { s.classList.toggle('is-on', j === current); s.setAttribute('aria-hidden', String(j !== current)); });
     dots.forEach(function (d, j) { d.setAttribute('aria-current', String(j === current)); });
     if (caption) caption.textContent = slides[current].dataset.caption || '';
+    // Fetch the next slide's photo now, so it is ready before it fades in.
+    var next = slides[(current + 1) % slides.length].querySelector('img');
+    if (next) next.loading = 'eager';
   }
   function restart() {
     clearInterval(timer);

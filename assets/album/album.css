@@ -347,3 +347,27 @@ html.album-open { overflow: hidden; }
 .album__open .btn { cursor: pointer; }
 #album.is-full .album__open { display: none; }
 .album .book, .album .pbook { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Review fixes (Dec 2026) ---------- */
+/* A print and its caption sit in one column: the caption always starts
+   below the print, in every browser. */
+.scrap__slot { position: absolute; display: flex; flex-direction: column; align-items: center; z-index: 1; }
+.scrap__slot .print--scrap { position: relative; left: auto; top: auto; flex: none; }
+.scrap__slot .scrap__cap { position: static; width: 100%; margin: 1.1em 0 0; }
+.pbook .scrap__slot .scrap__cap { margin-top: 3.4cqw; }
+/* Photos fade in on the ivory mount once loaded, rather than popping in. */
+.print img { opacity: 0; transition: opacity .6s var(--ease); }
+.print img.is-loaded { opacity: 1; }
+.print { background-color: #FDFCF8; }
+/* Only the pages beside the open one are drawn. */
+.leaf.is-far, .pleaf.is-far { visibility: hidden; }
+/* Page buttons keep their square shape on narrow screens (WebKit squeezed them). */
+.album__controls { gap: 16px; }
+.album__controls button { flex: none; }
+.album__status { min-width: 0; flex: 0 1 15em; }
+.scrap__cap .cap__title, .scrap__cap .cap__place { text-wrap: balance; }
+.book .page--scrap .folio { bottom: 2.4%; }
+/* Bring the closed album up into view on arrival. */
+.album-intro { padding: clamp(28px, 3.5vw, 52px) var(--gutter) clamp(20px, 2.4vw, 32px); }
+#album.album:not(.is-full) { padding-top: clamp(28px, 3vw, 44px); }
+.album:not(.is-full) .book { width: min(1180px, 100%, calc((100vh - 400px) * 1.6), 900px); min-width: 520px; }
