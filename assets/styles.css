@@ -1,26 +1,11 @@
 /* Tom Goodman Painting & Decorating
    Design tokens follow the brand guidelines (CSS starter, p.27).
-   Three colourways are defined below; the active one is set by
-   <html data-theme="A|B|C">. Option A is the default. */
+   Colourway: Midnight & Champagne (option B). The Heritage Green and
+   Tobacco & Ochre palettes, and the style switcher, are in git history
+   if they are needed again. */
 
-:root,
-[data-theme="A"] {
-  /* Option A · Heritage Green */
-  --bg:            #F4F1EA; /* Limewash */
-  --surface-alt:   #E8E2D5; /* Linen */
-  --surface-tint:  #D6CCBA; /* Plaster */
-  --border:        #BFB5A2; /* Keyline */
-  --text:          #1E1E1B; /* Soot */
-  --text-muted:    #5C5850; /* Pewter */
-  --primary:       #2F3B32; /* Goodman Green */
-  --accent:        #6E2F2B; /* Oxblood */
-  --secondary:     #34495A; /* Harbour */
-  --metal:         #A88A5A; /* Brass */
-  --on-dark-muted: #CFC8B8;
-}
-
-[data-theme="B"] {
-  /* Option B · Midnight & Champagne */
+:root {
+  /* Midnight & Champagne */
   --bg:            #F5F3EE; /* Porcelain */
   --surface-alt:   #E6E3DC; /* Mist */
   --surface-tint:  #CFCAC0; /* Pebble */
@@ -32,21 +17,6 @@
   --secondary:     #56655A; /* Sage */
   --metal:         #B9A47C; /* Champagne */
   --on-dark-muted: #C8CACC;
-}
-
-[data-theme="C"] {
-  /* Option C · Tobacco & Ochre */
-  --bg:            #F3EEE5; /* Oat */
-  --surface-alt:   #E6DCCB; /* Sandstone */
-  --surface-tint:  #D4C5AC; /* Biscuit */
-  --border:        #BDAE95; /* Keyline */
-  --text:          #28221E; /* Umber */
-  --text-muted:    #5E554C; /* Driftwood */
-  --primary:       #4A3428; /* Tobacco */
-  --accent:        #8A5A1C; /* Ochre */
-  --secondary:     #4F5F68; /* Smoke Blue */
-  --metal:         #A27D4C; /* Bronze */
-  --on-dark-muted: #D3C8BB;
 }
 
 :root {
@@ -238,35 +208,6 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 .footer .logo { width: 96px; height: 96px; margin-bottom: 14px; }
 .footer__base { display: flex; justify-content: space-between; gap: 20px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; }
 
-/* ---------- Style switcher (review tool, remove before launch) ---------- */
-.switcher {
-  position: fixed; right: 24px; bottom: 24px; z-index: 50;
-  background: #FFFFFF; color: #1E1E1B;
-  border: 1px solid rgba(0,0,0,.12);
-  box-shadow: 0 18px 48px rgba(0,0,0,.18);
-  padding: 14px; width: 300px;
-  font-family: var(--font-body);
-}
-.switcher__title { display: flex; gap: 10px; white-space: nowrap; align-items: center; font: 500 11px/1 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: #5C5850; margin-bottom: 12px; }
-.switcher__title kbd { margin-left: auto; font: 400 11px/1 var(--font-body); letter-spacing: .05em; text-transform: none; color: #8A857C; }
-.switcher__opts { display: grid; gap: 6px; }
-.switcher__opts button {
-  display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center;
-  width: 100%; padding: 10px; text-align: left;
-  background: transparent; border: 1px solid rgba(0,0,0,.1); border-radius: 0;
-  font: 400 14px/1.2 var(--font-body); color: inherit; cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
-}
-.switcher__opts button:hover { background: #F6F5F2; }
-.switcher__opts button[aria-pressed="true"] { border-color: #1E1E1B; background: #F6F5F2; }
-.switcher__opts button b { font-weight: 500; }
-.switcher__letter { font: 500 18px/1 "Cormorant Garamond", Georgia, serif; }
-.switcher__sw { display: flex; gap: 2px; }
-.switcher__sw i { width: 12px; height: 22px; }
-.switcher__hide { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: #8A857C; text-decoration: underline; }
-.switcher.is-min { width: auto; padding: 10px 14px; }
-.switcher.is-min .switcher__opts, .switcher.is-min .switcher__title kbd { margin-left: auto; display: none; }
-
 /* ---------- Responsive ---------- */
 @media (max-width: 1199px) {
   :root { --gutter: 40px; }
@@ -301,7 +242,6 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
   .card p { display: none; }
   .footer__grid { grid-template-columns: 1fr; }
   .footer__base { flex-direction: column; }
-  .switcher { left: 12px; right: 12px; bottom: 12px; width: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }

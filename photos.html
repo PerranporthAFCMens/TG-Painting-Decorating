@@ -1,19 +1,10 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-theme="A">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photographs · Tom Goodman · Painting &amp; Decorating</title>
   <meta name="description" content="Photographs of rooms painted and decorated by Tom Goodman: private homes, hotels and commercial spaces.">
-  <script>
-    // Apply the saved or linked style before first paint, so the page never flashes.
-    (function () {
-      var q = new URLSearchParams(location.search).get('style');
-      var t = (q || localStorage.getItem('tg-style') || 'A').toUpperCase();
-      if (!/^[ABC]$/.test(t)) t = 'A';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -249,29 +240,6 @@
     </div>
   </div>
 </footer>
-
-<!-- Style switcher: a review tool for choosing a colourway. Remove before launch. -->
-<aside class="switcher" id="switcher" aria-label="Brand style switcher">
-  <div class="switcher__title">
-    <span>Brand style</span>
-    <kbd>Keys 1 · 2 · 3</kbd>
-    <button class="switcher__hide" type="button" data-min>Hide</button>
-  </div>
-  <div class="switcher__opts">
-    <button type="button" data-style="A" aria-pressed="true">
-      <span class="switcher__letter">A</span><span><b>Heritage Green</b></span>
-      <span class="switcher__sw"><i style="background:#2F3B32"></i><i style="background:#6E2F2B"></i><i style="background:#34495A"></i><i style="background:#A88A5A"></i></span>
-    </button>
-    <button type="button" data-style="B" aria-pressed="false">
-      <span class="switcher__letter">B</span><span><b>Midnight &amp; Champagne</b></span>
-      <span class="switcher__sw"><i style="background:#1F2A3A"></i><i style="background:#8A4A35"></i><i style="background:#56655A"></i><i style="background:#B9A47C"></i></span>
-    </button>
-    <button type="button" data-style="C" aria-pressed="false">
-      <span class="switcher__letter">C</span><span><b>Tobacco &amp; Ochre</b></span>
-      <span class="switcher__sw"><i style="background:#4A3428"></i><i style="background:#8A5A1C"></i><i style="background:#4F5F68"></i><i style="background:#A27D4C"></i></span>
-    </button>
-  </div>
-</aside>
 
 <script src="assets/album/photos.js"></script>
 <script src="assets/album/photos-page.js"></script>
