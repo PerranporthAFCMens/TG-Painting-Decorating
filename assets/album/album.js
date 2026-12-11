@@ -204,10 +204,15 @@
   }
 
   // ---------- Single-page album (narrow screens) ----------
-  // The same pages as the book, shown one at a time. A page turns over its
-  // left edge, like the right-hand page of an open album.
+  // The book's pages shown one at a time, but with one photo per page so each
+  // one is large on a phone. A page turns over its left edge, like the
+  // right-hand page of an open album. The job name heads its first page.
+  var ppages = [];
+  pages.forEach(function (pg) {
+    pg.items.forEach(function (i, k) { ppages.push({ job: k === 0 ? pg.job : null, items: [i] }); });
+  });
   var pfaces = faces.filter(function (h) { return h.indexOf('page--blank') < 0; });
-  pages.forEach(function (pg, n) { pfaces[2 + n] = scrapPage(pg, n, true); });
+  pfaces = pfaces.slice(0, 2).concat(ppages.map(function (pg, n) { return scrapPage(pg, n, true); }), pfaces.slice(2 + pages.length));
   deck.className = 'pbook';
   deck.setAttribute('data-state', 'closed');
   deck.innerHTML = pfaces.map(function (h, i) {
@@ -228,13 +233,13 @@
     nextBtn.disabled = pcur === pleaves.length - 1;
     var n = pcur - 1; // scrapbook pages start after the intro
     status.textContent = pcur === 0 ? 'Cover' : pcur === 1 ? 'Introduction' :
-      n <= pages.length ? 'Page ' + n + ' of ' + pages.length : pcur === pleaves.length - 1 ? 'Back cover' : 'The end';
+      n <= ppages.length ? 'Page ' + n + ' of ' + ppages.length : pcur === pleaves.length - 1 ? 'Back cover' : 'The end';
   }
   function deckGo(i) { pcur = Math.max(0, Math.min(pleaves.length - 1, i)); pLayout(); }
   function deckStep(d) { deckGo(pcur + d); }
   function deckShowPhoto(i) {
     var pg = 0;
-    pages.forEach(function (p, n) { if (p.items.indexOf(i) > -1) pg = n; });
+    ppages.forEach(function (p, n) { if (p.items[0] === i) pg = n; });
     deckGo(2 + pg);
   }
   function deckStatus() { pLayout(); }
