@@ -295,3 +295,12 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 .grid--3.grid--quad { grid-template-columns: repeat(4, 1fr); gap: 56px 24px; }
 @media (max-width: 1199px) { .grid--3.grid--quad { grid-template-columns: repeat(2, 1fr); gap: 56px 28px; } }
 @media (max-width: 600px)  { .grid--3.grid--quad { gap: 36px 14px; } }
+
+/* ---------- Calm loading (Dec 2026 review) ----------
+   Photos wait on a soft linen ground and fade in once they have arrived,
+   instead of solid midnight blocks that photos then jump into. */
+.ph:has(img) { background: var(--surface-alt, #E8E2D5); }
+.hero .ph:has(img) { background: #2A2A27; }
+.js .ph img { opacity: 0; transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
+.js .ph img.is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .js .ph img { transition: none; } }

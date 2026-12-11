@@ -15,6 +15,17 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
+  // Load the photos inside `el` (a leaf of the book or the phone album).
+  function hydrate(el) {
+    if (!el || el.dataset.loaded) return;
+    el.dataset.loaded = '1';
+    el.querySelectorAll('img[data-src]').forEach(function (im) {
+      im.addEventListener('load', function () { im.classList.add('is-loaded'); });
+      if (im.dataset.srcset) im.srcset = im.dataset.srcset;
+      im.src = im.dataset.src;
+      if (im.complete && im.naturalWidth) im.classList.add('is-loaded');
+    });
+  }
   function ratio(p) { return p.w && p.h ? p.w / p.h : 4 / 3; }
 
   // One photograph, mounted like a print. `size` picks the large or thumb file.
@@ -33,8 +44,13 @@
           ' sizes="(min-width: 900px) ' + (pct / 2).toFixed(1) + 'vw, ' + (pct * 0.92).toFixed(1) + 'vw"';
       }
       if (set) src = p.mid;
-      return '<img src="' + esc(src) + '"' + set + ' alt="' + esc(p.alt || p.title) + '"' +
-        (p.w ? ' width="' + p.w + '" height="' + p.h + '"' : '') + ' loading="lazy" decoding="async">';
+      // Album prints are stacked on top of each other, so the browser's own
+      // lazy loading would fetch all of them at once. They carry data-src and
+      // are loaded a page or two ahead of the reader (see hydrate below).
+      var lazy = size === 'print';
+      return '<img ' + (lazy ? 'data-' : '') + 'src="' + esc(src) + '"' + (lazy ? set.replace(' srcset=', ' data-srcset=') : set) +
+        ' alt="' + esc(p.alt || p.title) + '"' +
+        (p.w ? ' width="' + p.w + '" height="' + p.h + '"' : '') + ' decoding="async">';
     }
     return '<span class="ph" style="--wall:var(--' + esc(p.wall || 'primary') + ')">' +
       '<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(p.alt || 'Illustration: ' + p.title) + '">' +
@@ -112,7 +128,7 @@
   });
   // `phone` leaves more room under each print, as captions wrap more on a small page.
   function scrapPage(pg, n, phone) {
-    CAP = phone ? 13 : 9;
+    CAP = phone ? 14.5 : 9;
     var group = pg.items.map(function (i) { return photos[i]; });
     var slots = slotsFor(group, !!pg.job);
     var pair = group.length === 2 && !isLand(group[0]) && !isLand(group[1]);
@@ -120,11 +136,13 @@
     if (pg.job) html += '<header class="scrap__head"><span class="eyebrow">' + esc(pg.job.kind) + '</span><h2>' + esc(pg.job.name) + '</h2></header>';
     pg.items.forEach(function (i, k) {
       var p = photos[i], sl = slots[k];
-      var style = 'left:' + sl.l.toFixed(2) + '%;top:' + sl.t.toFixed(2) + '%;width:' + sl.w.toFixed(2) + '%;--ar:' + ratio(p).toFixed(4);
-      html += '<button type="button" class="print print--scrap" style="' + style + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'print', sl.w) + '</button>';
-      var cl = pair ? sl.l - 1 : phone ? 6 : sl.l - 4, cw = pair ? sl.w + 2 : phone ? 88 : sl.w + 8;
-      html += '<p class="scrap__cap" style="left:' + cl.toFixed(2) + '%;top:' + (sl.t + sl.h + 1.6).toFixed(2) + '%;width:' + cw.toFixed(2) + '%"><span class="cap__title">' + esc(p.title) + '</span>' +
-        (p.place ? '<span class="cap__place">' + esc(p.place) + '</span>' : '') + '</p>';
+      // The print and its caption share one column, so the caption always
+      // starts below the print however tall the browser draws it.
+      var cw = pair ? sl.w + 5 : phone ? 88 : Math.max(sl.w + 8, 84), cl = pair ? sl.l - 2.5 : (100 - cw) / 2;
+      html += '<div class="scrap__slot" style="left:' + cl.toFixed(2) + '%;top:' + sl.t.toFixed(2) + '%;width:' + cw.toFixed(2) + '%">' +
+        '<button type="button" class="print print--scrap" style="width:' + (sl.w / cw * 100).toFixed(2) + '%;--ar:' + ratio(p).toFixed(4) + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'print', sl.w) + '</button>' +
+        '<p class="scrap__cap"><span class="cap__title">' + esc(p.title) + '</span>' +
+        (p.place ? '<span class="cap__place">' + esc(p.place) + '</span>' : '') + '</p></div>';
     });
     return html + '<span class="folio">' + (n + 1) + '</span></div>';
   }
@@ -157,6 +175,11 @@
       var turned = i < cur;
       leaf.classList.toggle('is-turned', turned);
       leaf.style.zIndex = i === moving ? L + 2 : (turned ? i + 1 : L - i);
+      // Only the leaves either side of the open spread are drawn: the rest
+      // stacked up added a dark halo of shadows and a ghost edge at the spine.
+      var near = i >= cur - 2 && i <= cur + 1;
+      leaf.classList.toggle('is-far', !near);
+      if (wide.matches && i >= cur - 2 && i <= cur + 2) hydrate(leaf);
       leaf.querySelector('.face--front').setAttribute('aria-hidden', String(turned || i !== cur));
       leaf.querySelector('.face--back').setAttribute('aria-hidden', String(!turned || i !== cur - 1));
     });
@@ -249,6 +272,8 @@
   function pLayout() {
     pleaves.forEach(function (lf, i) {
       lf.classList.toggle('is-turned', i < pcur);
+      lf.classList.toggle('is-far', i < pcur - 1 || i > pcur + 1);
+      if (!wide.matches && i >= pcur - 1 && i <= pcur + 2) hydrate(lf);
       lf.setAttribute('aria-hidden', String(i !== pcur));
     });
     deck.dataset.state = pcur === 0 ? 'closed' : 'open';
