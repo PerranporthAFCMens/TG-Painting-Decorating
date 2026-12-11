@@ -18,7 +18,8 @@ selection.json lists the chosen photos in album order. Photos with the same
 
 For each photo it fixes the rotation from the camera, strips location and
 camera data, and writes a large image (2000px long edge) and a thumbnail
-(600px) to assets/album/large/ and assets/album/thumb/. It then rewrites
+(600px) to assets/album/large/ and assets/album/thumb/, plus 800px and
+1400px copies (s/ and m/) that the album pages use so small prints stay crisp. It then rewrites
 assets/album/photos.js so the album and contents grid use them.
 
 Needs Pillow. iPhone HEIC files also need pillow-heif (pip install pillow-heif).
@@ -28,7 +29,7 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 try:  # optional HEIC support
     from pillow_heif import register_heif_opener
@@ -38,7 +39,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "album"
-LARGE, THUMB = 2000, 600
+LARGE, MID, SMALL, THUMB = 2000, 1400, 800, 600
 
 
 def slug(text):
@@ -48,6 +49,8 @@ def slug(text):
 def save(img, path, edge, quality):
     im = img.copy()
     im.thumbnail((edge, edge), Image.LANCZOS)
+    if edge < LARGE:  # a touch of sharpening after a big reduction
+        im = im.filter(ImageFilter.UnsharpMask(radius=0.6, percent=40, threshold=2))
     im.save(path, "JPEG", quality=quality, optimize=True, progressive=True)
     return im.size
 
@@ -56,16 +59,21 @@ def main(selection_path):
     sel = json.loads(Path(selection_path).read_text())
     src = Path(sel["source"])
     (OUT / "large").mkdir(parents=True, exist_ok=True)
-    (OUT / "thumb").mkdir(parents=True, exist_ok=True)
+    for d in ("thumb", "s", "m"):
+        (OUT / d).mkdir(parents=True, exist_ok=True)
     entries = []
     for n, p in enumerate(sel["photos"], 1):
         img = ImageOps.exif_transpose(Image.open(src / p["file"])).convert("RGB")
         name = f"{n:02d}-{slug(p['title'])}.jpg"
         w, h = save(img, OUT / "large" / name, LARGE, 82)
         save(img, OUT / "thumb" / name, THUMB, 78)
+        save(img, OUT / "s" / name, SMALL, 84)
+        save(img, OUT / "m" / name, MID, 84)
         entries.append({
             "src": f"assets/album/large/{name}",
             "thumb": f"assets/album/thumb/{name}",
+            "small": f"assets/album/s/{name}",
+            "mid": f"assets/album/m/{name}",
             "w": w, "h": h,
             "title": p["title"],
             "place": p.get("place", ""),

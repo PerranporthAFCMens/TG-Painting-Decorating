@@ -18,10 +18,22 @@
   function ratio(p) { return p.w && p.h ? p.w / p.h : 4 / 3; }
 
   // One photograph, mounted like a print. `size` picks the large or thumb file.
-  function picture(p, size) {
+  function picture(p, size, pct) {
+    pct = pct || 60;
     if (p.src) {
       var src = size === 'thumb' && p.thumb ? p.thumb : p.src;
-      return '<img src="' + esc(src) + '" alt="' + esc(p.alt || p.title) + '"' +
+      // Prints on the album pages are small: give the browser 800 and 1400px
+      // copies so it isn't shrinking a 2000px photo (which shimmers).
+      var set = '';
+      if (size === 'print' && p.mid && p.w) {
+        var wd = function (edge) { return Math.round(p.w * Math.min(1, edge / Math.max(p.w, p.h))) + 'w'; };
+        set = ' srcset="' + esc(p.thumb) + ' ' + wd(600) + ', ' + esc(p.small) + ' ' + wd(800) + ', ' + esc(p.mid) + ' ' + wd(1400) + ', ' + esc(p.src) + ' ' + wd(2000) + '"' +
+          // pct: the print's width as a % of its page; a page is about half the
+          // screen in the book and nearly all of it on a phone.
+          ' sizes="(min-width: 900px) ' + (pct / 2).toFixed(1) + 'vw, ' + (pct * 0.92).toFixed(1) + 'vw"';
+      }
+      if (set) src = p.mid;
+      return '<img src="' + esc(src) + '"' + set + ' alt="' + esc(p.alt || p.title) + '"' +
         (p.w ? ' width="' + p.w + '" height="' + p.h + '"' : '') + ' loading="lazy" decoding="async">';
     }
     return '<span class="ph" style="--wall:var(--' + esc(p.wall || 'primary') + ')">' +
@@ -29,7 +41,7 @@
       '<use href="#' + esc(p.scene) + '"/></svg></span>';
   }
   function print(p, i) {
-    return '<button type="button" class="print" style="--ar:' + ratio(p).toFixed(4) + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'large') + '</button>';
+    return '<button type="button" class="print" style="--ar:' + ratio(p).toFixed(4) + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'print') + '</button>';
   }
   function caption(p) {
     return '<figcaption><span class="cap__title">' + esc(p.title) + '</span>' +
@@ -109,7 +121,7 @@
     pg.items.forEach(function (i, k) {
       var p = photos[i], sl = slots[k];
       var style = 'left:' + sl.l.toFixed(2) + '%;top:' + sl.t.toFixed(2) + '%;width:' + sl.w.toFixed(2) + '%;--ar:' + ratio(p).toFixed(4);
-      html += '<button type="button" class="print print--scrap" style="' + style + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'large') + '</button>';
+      html += '<button type="button" class="print print--scrap" style="' + style + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'print', sl.w) + '</button>';
       var cl = pair ? sl.l - 1 : phone ? 6 : sl.l - 4, cw = pair ? sl.w + 2 : phone ? 88 : sl.w + 8;
       html += '<p class="scrap__cap" style="left:' + cl.toFixed(2) + '%;top:' + (sl.t + sl.h + 1.6).toFixed(2) + '%;width:' + cw.toFixed(2) + '%"><span class="cap__title">' + esc(p.title) + '</span>' +
         (p.place ? '<span class="cap__place">' + esc(p.place) + '</span>' : '') + '</p>';
@@ -162,14 +174,26 @@
     return (nums.length === 2 ? 'Pages ' + nums[0] + ' and ' + nums[1] : 'Page ' + nums[0]) + ' of ' + pages.length;
   }
   var settleTimer;
+  // Sharpness: browsers draw 3D-turned pages at a lower resolution, which
+  // makes photos look soft. So the 3D is only switched on while a page is
+  // turning; at rest the spread is laid out flat (same look, crisp photos).
+  var stage = book.parentNode;
+  function flatten(on) {
+    if (on === book.classList.contains('is-flat')) return;
+    if (!on) book.classList.add('no-anim');
+    book.classList.toggle('is-flat', on);
+    stage.classList.toggle('is-flat', on);
+    if (!on) { void book.offsetWidth; book.classList.remove('no-anim'); }
+  }
   function turnTo(n) {
     n = Math.max(0, Math.min(L, n));
     if (n === cur) return;
     var moving = n > cur ? cur : n; // the leaf that travels on a single turn
     cur = n;
+    flatten(false);
     layout(moving);
     clearTimeout(settleTimer);
-    settleTimer = setTimeout(function () { layout(-1); }, reduce ? 0 : 950);
+    settleTimer = setTimeout(function () { layout(-1); flatten(true); }, reduce ? 0 : 950);
   }
   prevBtn.addEventListener('click', function () { wide.matches ? turnTo(cur - 1) : deckStep(-1); });
   nextBtn.addEventListener('click', function () { wide.matches ? turnTo(cur + 1) : deckStep(1); });
@@ -230,7 +254,15 @@
     status.textContent = pcur === 0 ? 'Cover' : pcur === 1 ? 'Introduction' :
       n <= pages.length ? 'Page ' + n + ' of ' + pages.length : pcur === pleaves.length - 1 ? 'Back cover' : 'The end';
   }
-  function deckGo(i) { pcur = Math.max(0, Math.min(pleaves.length - 1, i)); pLayout(); }
+  var pTimer, pwrap = deck.parentNode;
+  function deckGo(i) {
+    i = Math.max(0, Math.min(pleaves.length - 1, i));
+    if (i === pcur) return;
+    pwrap.classList.remove('is-flat'); // 3D only while turning, as for the book
+    pcur = i; pLayout();
+    clearTimeout(pTimer);
+    pTimer = setTimeout(function () { pwrap.classList.add('is-flat'); }, reduce ? 0 : 850);
+  }
   function deckStep(d) { deckGo(pcur + d); }
   function deckShowPhoto(i) {
     var pg = 0;
@@ -332,5 +364,7 @@
   wide.addEventListener('change', refresh);
   window.addEventListener('resize', function () { if (!wide.matches) deckStatus(); });
   layout(-1);
+  flatten(true);
+  pwrap.classList.add('is-flat');
   refresh();
 })();
