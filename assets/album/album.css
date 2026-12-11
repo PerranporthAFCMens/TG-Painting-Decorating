@@ -217,3 +217,40 @@ button.print:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(0,0
 /* Phone deck sits straight on the coloured band: light captions. */
 #album .sheet figcaption .cap__title { color: var(--on-primary); }
 #album .sheet figcaption .cap__place, #album .sheet .folio { color: var(--on-dark-muted); }
+
+/* ---------- Single-page album (narrow screens, Dec 2026) ----------
+   One page at a time; a page turns over its left edge. Sizes inside the
+   page follow its width (cqw) so it reads like the book, only smaller. */
+.deck { display: flex; justify-content: center; perspective: 1800px; padding: 4px 0 0; }
+.pbook {
+  position: relative; width: min(100%, calc((100svh - 210px) * .8), 460px); aspect-ratio: 4 / 5;
+  container-type: inline-size; transform-style: preserve-3d;
+  box-shadow: 0 18px 40px -18px rgba(0,0,0,.55);
+}
+.pbook::before { /* page edges peeking out behind, so it reads as a book */
+  content: ""; position: absolute; inset: 1.2% -1.4% -1.2% 1%; z-index: 0;
+  background: repeating-linear-gradient(90deg, #EDE8DD 0 1px, #F7F4EC 1px 3px); border-radius: 0 2px 2px 0;
+}
+.pbook[data-state="closed"]::before { display: none; }
+.pleaf {
+  position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
+  transition: transform .8s var(--ease), opacity .8s var(--ease);
+}
+.pleaf.is-turned { transform: rotateY(-160deg); opacity: 0; pointer-events: none; }
+.pleaf .face { cursor: pointer; }
+.pleaf .page--cover { border-radius: 0 3px 3px 0; }
+
+.pbook .eyebrow { font-size: 2.9cqw; letter-spacing: .22em; }
+.pbook .scrap__head h2 { font-size: 7.4cqw; margin-top: 1.2cqw; }
+.pbook .scrap__head::after { margin-top: 2cqw; width: 10cqw; }
+.pbook .scrap__cap .cap__title { font-size: 5.6cqw; }
+.pbook .scrap__cap .cap__place { font-size: 2.7cqw; letter-spacing: .12em; margin-top: .6cqw; }
+.pbook .page--scrap .folio { font-size: 3.6cqw; bottom: 3cqw; }
+.pbook .cover__name { font-size: 9cqw; }
+.pbook .cover__title { font-size: 3cqw; }
+.pbook .cover__hint { font-size: 4.4cqw; bottom: 6cqw; }
+.pbook .page--intro h2, .pbook .page--outro h2 { font-size: 7.6cqw; }
+.pbook .page--intro p, .pbook .page--outro p { font-size: 3.9cqw; }
+.pbook .print--scrap:hover { transform: none; }
+@media (min-width: 900px) { .deck { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pleaf { transition: none !important; } }
