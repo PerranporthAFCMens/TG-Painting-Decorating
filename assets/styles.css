@@ -350,3 +350,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 .footer .logo { color: var(--metal); }
 .footer__base { border-top-color: color-mix(in srgb, var(--on-dark-muted) 30%, transparent); }
 .nav.is-open { background: var(--primary); border-top-color: color-mix(in srgb, var(--on-primary) 20%, transparent); }
+
+/* Four tiles per grid: four across on wide screens, two by two below. */
+.grid--3.grid--quad { grid-template-columns: repeat(4, 1fr); gap: 56px 24px; }
+@media (max-width: 1199px) { .grid--3.grid--quad { grid-template-columns: repeat(2, 1fr); gap: 56px 28px; } }
+@media (max-width: 600px)  { .grid--3.grid--quad { gap: 36px 14px; } }
