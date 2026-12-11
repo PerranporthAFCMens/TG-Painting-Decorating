@@ -214,6 +214,7 @@
   </section>
 
   <section class="album" id="album" aria-label="Photo album">
+    <button type="button" class="album__close" data-full-close hidden aria-label="Close the album"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     <div class="stage"><div class="book" data-state="closed"></div></div>
     <div class="deck"><div class="deck__track" aria-label="The album, one page at a time. Swipe or tap to turn"></div></div>
     <div class="album__controls">
@@ -221,17 +222,9 @@
       <p class="album__status" aria-live="polite"></p>
       <button type="button" data-next aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
     </div>
-    <p class="album__keys">Click a photo to enlarge it. Click the page, the arrows or the arrow keys to turn.</p>
+    <p class="album__keys">Click the album to open it. Then click the page or use the arrow keys to turn, and click a photo to enlarge it.</p>
   </section>
 
-  <div class="container"><hr class="rule"></div>
-
-  <section class="contents">
-    <div class="container">
-      <div class="block__head"><h2>Contents</h2><a class="quiet-link" href="index.html#contact">Book a visit</a></div>
-      <ol class="contents__grid"></ol>
-    </div>
-  </section>
 </main>
 
 <dialog class="viewer" aria-label="Larger view">
