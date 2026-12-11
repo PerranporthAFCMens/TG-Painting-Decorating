@@ -95,8 +95,9 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 /* ---------- Header: centred name, then a light menu bar ---------- */
 .masthead { text-align: center; padding: 22px var(--gutter) 20px; }
 .brand { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; color: var(--primary); transition: color var(--dur-slow) var(--ease); }
-/* Tom's midnight badge: the same midnight in every style */
-.logo { display: block; flex: none; width: 92px; height: 92px; color: #1F2A3A; }
+/* Tom's badge: midnight with champagne-gold lettering in every style.
+   The lettering is cut out of the SVG, so a gold disc sits behind it. */
+.logo { display: block; flex: none; width: 92px; height: 92px; color: #1F2A3A; border-radius: 50%; background: radial-gradient(circle closest-side, #B9A47C 0 91%, transparent 91.5%); }
 .logo svg { width: 100%; height: 100%; fill: currentColor; }
 .brand__name { font: 500 40px/1 var(--font-display); letter-spacing: .01em; color: var(--text); }
 .brand__sub { font: 400 17px/1 var(--font-display); color: var(--text-muted); }
@@ -234,7 +235,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .footer a { text-decoration: none; }
 .footer a:hover { color: var(--text); }
-.footer .logo { width: 96px; height: 96px; color: var(--primary); margin-bottom: 14px; }
+.footer .logo { width: 96px; height: 96px; margin-bottom: 14px; }
 .footer__base { display: flex; justify-content: space-between; gap: 20px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; }
 
 /* ---------- Style switcher (review tool, remove before launch) ---------- */
@@ -347,6 +348,5 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
 .footer { background: var(--primary); color: var(--on-dark-muted); }
 .footer h4 { color: var(--metal); }
 .footer a:hover { color: var(--on-primary); }
-.footer .logo { color: var(--metal); }
 .footer__base { border-top-color: color-mix(in srgb, var(--on-dark-muted) 30%, transparent); }
 .nav.is-open { background: var(--primary); border-top-color: color-mix(in srgb, var(--on-primary) 20%, transparent); }
