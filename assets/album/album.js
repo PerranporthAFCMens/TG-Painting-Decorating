@@ -1,6 +1,6 @@
 /* The Album: a hardback book of Tom's photographs.
    Wide screens get a two-page spread whose pages turn; narrow screens get
-   a deck of prints to swipe through. Both are built from window.TG_ALBUM
+   the same pages one at a time. Both are built from window.TG_ALBUM
    (assets/album/photos.js), along with a contents grid and a larger view. */
 (function () {
   var photos = window.TG_ALBUM || [];
@@ -99,22 +99,25 @@
       pages.push({ job: j === 0 ? job : null, items: items.slice(j, j + 2) });
     }
   });
-  pages.forEach(function (pg, n) {
+  // `phone` leaves more room under each print, as captions wrap more on a small page.
+  function scrapPage(pg, n, phone) {
+    CAP = phone ? 13 : 9;
     var group = pg.items.map(function (i) { return photos[i]; });
     var slots = slotsFor(group, !!pg.job);
+    var pair = group.length === 2 && !isLand(group[0]) && !isLand(group[1]);
     var html = '<div class="page page--paper page--scrap">';
     if (pg.job) html += '<header class="scrap__head"><span class="eyebrow">' + esc(pg.job.kind) + '</span><h2>' + esc(pg.job.name) + '</h2></header>';
     pg.items.forEach(function (i, k) {
       var p = photos[i], sl = slots[k];
       var style = 'left:' + sl.l.toFixed(2) + '%;top:' + sl.t.toFixed(2) + '%;width:' + sl.w.toFixed(2) + '%;--ar:' + ratio(p).toFixed(4);
       html += '<button type="button" class="print print--scrap" style="' + style + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'large') + '</button>';
-      var pad = group.length === 2 && !isLand(group[0]) && !isLand(group[1]) ? 1 : 4;
-      html += '<p class="scrap__cap" style="left:' + (sl.l - pad).toFixed(2) + '%;top:' + (sl.t + sl.h + 1.6).toFixed(2) + '%;width:' + (sl.w + 2 * pad).toFixed(2) + '%"><span class="cap__title">' + esc(p.title) + '</span>' +
+      var cl = pair ? sl.l - 1 : phone ? 6 : sl.l - 4, cw = pair ? sl.w + 2 : phone ? 88 : sl.w + 8;
+      html += '<p class="scrap__cap" style="left:' + cl.toFixed(2) + '%;top:' + (sl.t + sl.h + 1.6).toFixed(2) + '%;width:' + cw.toFixed(2) + '%"><span class="cap__title">' + esc(p.title) + '</span>' +
         (p.place ? '<span class="cap__place">' + esc(p.place) + '</span>' : '') + '</p>';
     });
-    html += '<span class="folio">' + (n + 1) + '</span></div>';
-    faces.push(html);
-  });
+    return html + '<span class="folio">' + (n + 1) + '</span></div>';
+  }
+  pages.forEach(function (pg, n) { faces.push(scrapPage(pg, n, false)); });
   if (faces.length % 2) faces.push('<div class="page page--paper page--blank"></div>');
   faces.push('<div class="page page--paper page--outro"><div>' +
     '<span class="eyebrow">Book a visit</span>' +
@@ -201,26 +204,54 @@
     var f = 2 + pg; turnTo(f % 2 ? (f + 1) / 2 : f / 2);
   }
 
-  // ---------- Deck of prints (narrow screens) ----------
-  deck.innerHTML = photos.map(function (p, i) {
-    return '<figure class="sheet" data-photo="' + i + '" style="--ar:' + ratio(p).toFixed(4) + '"><div class="mount">' + print(p, i) + '</div>' + caption(p) +
-      '<span class="folio">' + (i + 1) + ' / ' + photos.length + '</span></figure>';
+  // ---------- Single-page album (narrow screens) ----------
+  // The same pages as the book, shown one at a time. A page turns over its
+  // left edge, like the right-hand page of an open album.
+  var pfaces = faces.filter(function (h) { return h.indexOf('page--blank') < 0; });
+  pages.forEach(function (pg, n) { pfaces[2 + n] = scrapPage(pg, n, true); });
+  deck.className = 'pbook';
+  deck.setAttribute('data-state', 'closed');
+  deck.innerHTML = pfaces.map(function (h, i) {
+    return '<div class="pleaf" style="z-index:' + (pfaces.length - i) + '"><div class="face face--front">' + h + '</div></div>';
   }).join('');
-  var sheets = Array.prototype.slice.call(deck.children);
-  function deckIndex() { return Math.round(deck.scrollLeft / (deck.clientWidth || 1)); }
-  function deckGo(i, smooth) {
-    i = Math.max(0, Math.min(sheets.length - 1, i));
-    deck.scrollTo({ left: i * deck.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
-  }
-  function deckStep(d) { deckGo(deckIndex() + d, true); }
-  function deckStatus() {
+  var pleaves = Array.prototype.slice.call(deck.children);
+  // The open album behind the page: cover boards, spine and the page block's edges.
+  deck.insertAdjacentHTML('afterbegin', '<div class="pboard" aria-hidden="true"><span class="pboard__edges"></span></div>');
+  var pcur = 0;
+  function pLayout() {
+    pleaves.forEach(function (lf, i) {
+      lf.classList.toggle('is-turned', i < pcur);
+      lf.setAttribute('aria-hidden', String(i !== pcur));
+    });
+    deck.dataset.state = pcur === 0 ? 'closed' : 'open';
     if (wide.matches) return;
-    var i = deckIndex();
-    status.textContent = 'Photograph ' + (i + 1) + ' of ' + photos.length;
-    prevBtn.disabled = i === 0;
-    nextBtn.disabled = i === sheets.length - 1;
+    prevBtn.disabled = pcur === 0;
+    nextBtn.disabled = pcur === pleaves.length - 1;
+    var n = pcur - 1; // scrapbook pages start after the intro
+    status.textContent = pcur === 0 ? 'Cover' : pcur === 1 ? 'Introduction' :
+      n <= pages.length ? 'Page ' + n + ' of ' + pages.length : pcur === pleaves.length - 1 ? 'Back cover' : 'The end';
   }
-  deck.addEventListener('scroll', function () { window.requestAnimationFrame(deckStatus); }, { passive: true });
+  function deckGo(i) { pcur = Math.max(0, Math.min(pleaves.length - 1, i)); pLayout(); }
+  function deckStep(d) { deckGo(pcur + d); }
+  function deckShowPhoto(i) {
+    var pg = 0;
+    pages.forEach(function (p, n) { if (p.items.indexOf(i) > -1) pg = n; });
+    deckGo(2 + pg);
+  }
+  function deckStatus() { pLayout(); }
+  deck.addEventListener('click', function (e) {
+    if (e.target.closest('a, button')) return;
+    var r = deck.getBoundingClientRect();
+    deckStep(e.clientX - r.left < r.width / 3 && pcur > 0 ? -1 : 1);
+  });
+  var px = null, py = null;
+  deck.addEventListener('touchstart', function (e) { px = e.touches[0].clientX; py = e.touches[0].clientY; }, { passive: true });
+  deck.addEventListener('touchend', function (e) {
+    if (px === null) return;
+    var dx = e.changedTouches[0].clientX - px, dy = e.changedTouches[0].clientY - py;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { deckStep(dx < 0 ? 1 : -1); e.preventDefault(); }
+    px = null;
+  });
 
   // ---------- Contents ----------
   grid.innerHTML = photos.map(function (p, i) {
@@ -232,7 +263,7 @@
     if (!b) return;
     var i = +b.dataset.goto;
     document.getElementById('album').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    if (wide.matches) bookShowPhoto(i); else deckGo(i, false);
+    if (wide.matches) bookShowPhoto(i); else deckShowPhoto(i);
   });
 
   // ---------- Larger view ----------
@@ -274,7 +305,7 @@
   });
   viewer.addEventListener('close', function () {
     // Keep the book or deck in step with where the viewer was left.
-    if (wide.matches) bookShowPhoto(vIndex); else deckGo(vIndex, false);
+    if (wide.matches) bookShowPhoto(vIndex); else deckShowPhoto(vIndex);
   });
 
   function refresh() { if (wide.matches) layout(-1); else deckStatus(); }
