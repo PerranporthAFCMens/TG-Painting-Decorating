@@ -223,15 +223,9 @@ button.print:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(0,0
    page follow its width (cqw) so it reads like the book, only smaller. */
 .deck { display: flex; justify-content: center; perspective: 1800px; padding: 4px 0 0; }
 .pbook {
-  position: relative; width: min(100%, calc((100svh - 210px) * .8), 460px); aspect-ratio: 4 / 5;
+  position: relative; width: min(100% - 36px, 440px); aspect-ratio: 4 / 5; margin: 14px auto 18px;
   container-type: inline-size; transform-style: preserve-3d;
-  box-shadow: 0 18px 40px -18px rgba(0,0,0,.55);
 }
-.pbook::before { /* page edges peeking out behind, so it reads as a book */
-  content: ""; position: absolute; inset: 1.2% -1.4% -1.2% 1%; z-index: 0;
-  background: repeating-linear-gradient(90deg, #EDE8DD 0 1px, #F7F4EC 1px 3px); border-radius: 0 2px 2px 0;
-}
-.pbook[data-state="closed"]::before { display: none; }
 .pleaf {
   position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
   transition: transform .8s var(--ease), opacity .8s var(--ease);
@@ -254,3 +248,32 @@ button.print:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(0,0
 .pbook .print--scrap:hover { transform: none; }
 @media (min-width: 900px) { .deck { display: none; } }
 @media (prefers-reduced-motion: reduce) { .pleaf { transition: none !important; } }
+
+/* Shaped like an open album: the cover board shows round the page, a cloth
+   spine runs down the left, the page block's edges show on the right, and
+   each page curves down into the spine. */
+.pboard {
+  position: absolute; inset: -2.6% -4.2% -2.6% -3.4%; transform: translateZ(-2px);
+  background: var(--primary); border-radius: 3px 6px 6px 3px;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.45) 0, rgba(0,0,0,.15) 2.2%, rgba(255,255,255,.06) 3%, rgba(0,0,0,0) 4.4%),
+    linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.12));
+  box-shadow: 0 22px 44px -16px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.25);
+  transition: opacity .5s var(--ease);
+}
+.pboard__edges { /* the stack of pages under the open one */
+  position: absolute; top: 2.2%; bottom: 1.6%; left: 3.2%; right: 2.2%; border-radius: 0 3px 3px 0;
+  background:
+    repeating-linear-gradient(90deg, #E6E0D3 0 1px, #F6F2E9 1px 2.5px) right / 3.4% 100% no-repeat,
+    repeating-linear-gradient(180deg, #E6E0D3 0 1px, #F6F2E9 1px 2.5px) bottom / 100% 2.2% no-repeat,
+    #F1EDE3;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+.pbook[data-state="closed"] .pboard { opacity: 0; }
+.pleaf .page--paper {
+  border-radius: 0 2px 2px 0;
+  box-shadow: 1px 1px 0 rgba(0,0,0,.06), 3px 3px 8px -4px rgba(0,0,0,.25);
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.20) 0, rgba(0,0,0,.08) 3%, rgba(255,255,255,.35) 6%, rgba(255,255,255,0) 11%, rgba(0,0,0,0) 93%, rgba(0,0,0,.035) 100%),
+    radial-gradient(140% 90% at 0% 50%, rgba(0,0,0,0) 70%, rgba(0,0,0,.04) 100%);
+}

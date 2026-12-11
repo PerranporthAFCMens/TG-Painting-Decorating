@@ -215,6 +215,8 @@
     return '<div class="pleaf" style="z-index:' + (pfaces.length - i) + '"><div class="face face--front">' + h + '</div></div>';
   }).join('');
   var pleaves = Array.prototype.slice.call(deck.children);
+  // The open album behind the page: cover boards, spine and the page block's edges.
+  deck.insertAdjacentHTML('afterbegin', '<div class="pboard" aria-hidden="true"><span class="pboard__edges"></span></div>');
   var pcur = 0;
   function pLayout() {
     pleaves.forEach(function (lf, i) {
