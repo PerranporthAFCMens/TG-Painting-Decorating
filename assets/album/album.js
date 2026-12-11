@@ -18,10 +18,22 @@
   function ratio(p) { return p.w && p.h ? p.w / p.h : 4 / 3; }
 
   // One photograph, mounted like a print. `size` picks the large or thumb file.
-  function picture(p, size) {
+  function picture(p, size, pct) {
+    pct = pct || 60;
     if (p.src) {
       var src = size === 'thumb' && p.thumb ? p.thumb : p.src;
-      return '<img src="' + esc(src) + '" alt="' + esc(p.alt || p.title) + '"' +
+      // Prints on the album pages are small: give the browser 800 and 1400px
+      // copies so it isn't shrinking a 2000px photo (which shimmers).
+      var set = '';
+      if (size === 'print' && p.mid && p.w) {
+        var wd = function (edge) { return Math.round(p.w * Math.min(1, edge / Math.max(p.w, p.h))) + 'w'; };
+        set = ' srcset="' + esc(p.thumb) + ' ' + wd(600) + ', ' + esc(p.small) + ' ' + wd(800) + ', ' + esc(p.mid) + ' ' + wd(1400) + ', ' + esc(p.src) + ' ' + wd(2000) + '"' +
+          // pct: the print's width as a % of its page; a page is about half the
+          // screen in the book and nearly all of it on a phone.
+          ' sizes="(min-width: 900px) ' + (pct / 2).toFixed(1) + 'vw, ' + (pct * 0.92).toFixed(1) + 'vw"';
+      }
+      if (set) src = p.mid;
+      return '<img src="' + esc(src) + '"' + set + ' alt="' + esc(p.alt || p.title) + '"' +
         (p.w ? ' width="' + p.w + '" height="' + p.h + '"' : '') + ' loading="lazy" decoding="async">';
     }
     return '<span class="ph" style="--wall:var(--' + esc(p.wall || 'primary') + ')">' +
@@ -29,7 +41,7 @@
       '<use href="#' + esc(p.scene) + '"/></svg></span>';
   }
   function print(p, i) {
-    return '<button type="button" class="print" style="--ar:' + ratio(p).toFixed(4) + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'large') + '</button>';
+    return '<button type="button" class="print" style="--ar:' + ratio(p).toFixed(4) + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'print') + '</button>';
   }
   function caption(p) {
     return '<figcaption><span class="cap__title">' + esc(p.title) + '</span>' +
@@ -109,7 +121,7 @@
     pg.items.forEach(function (i, k) {
       var p = photos[i], sl = slots[k];
       var style = 'left:' + sl.l.toFixed(2) + '%;top:' + sl.t.toFixed(2) + '%;width:' + sl.w.toFixed(2) + '%;--ar:' + ratio(p).toFixed(4);
-      html += '<button type="button" class="print print--scrap" style="' + style + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'large') + '</button>';
+      html += '<button type="button" class="print print--scrap" style="' + style + '" data-zoom="' + i + '" aria-label="Enlarge: ' + esc(p.title) + '">' + picture(p, 'print', sl.w) + '</button>';
       var cl = pair ? sl.l - 1 : phone ? 6 : sl.l - 4, cw = pair ? sl.w + 2 : phone ? 88 : sl.w + 8;
       html += '<p class="scrap__cap" style="left:' + cl.toFixed(2) + '%;top:' + (sl.t + sl.h + 1.6).toFixed(2) + '%;width:' + cw.toFixed(2) + '%"><span class="cap__title">' + esc(p.title) + '</span>' +
         (p.place ? '<span class="cap__place">' + esc(p.place) + '</span>' : '') + '</p>';
