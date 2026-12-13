@@ -118,6 +118,12 @@
     var open = nav.classList.toggle('is-open');
     toggle.setAttribute('aria-expanded', String(open));
   });
+  // A tap anywhere else closes the open menu.
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('is-open') && !e.target.closest('.menubar')) {
+      nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
   nav.addEventListener('click', function (e) {
     if (e.target.tagName === 'A') { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); }
   });
