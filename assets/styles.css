@@ -121,6 +121,13 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; 
   background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.38));
 }
 .hero__slide .ph { position: absolute; inset: 0; }
+/* Swipe: photos follow the finger, then glide into place */
+.hero { touch-action: pan-y pinch-zoom; cursor: grab; -webkit-user-select: none; user-select: none; }
+.hero img { -webkit-user-drag: none; pointer-events: none; }
+.hero.is-swiping { cursor: grabbing; }
+.hero.is-swiping .hero__slide { transition: none; }
+.hero.is-settling .hero__slide { transition: transform .38s cubic-bezier(.22,.61,.36,1); }
+@media (prefers-reduced-motion: reduce) { .hero.is-settling .hero__slide { transition: none; } }
 .hero__arrow {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
   width: 48px; height: 48px; display: grid; place-items: center;
