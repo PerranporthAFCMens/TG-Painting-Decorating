@@ -382,3 +382,32 @@ html.album-open { overflow: hidden; }
 .book .scrap__cap .cap__title { font-size: clamp(12px, 1.6cqw, 19px); }
 .book .scrap__cap .cap__place { font-size: clamp(9px, .9cqw, 10.5px); }
 .book .scrap__slot .scrap__cap { margin-top: clamp(6px, 1.1cqw, 13px); }
+
+/* ---------- Opening the album (Dec 2026) ---------- */
+/* The pages stack in their own layer, so the open menu is never drawn under them. */
+.stage, .deck { isolation: isolate; }
+/* The album grows out of the page (album.js), so no whole-screen fade. */
+#album.is-full { animation: none; touch-action: none; }
+.pbook.no-anim .pleaf { transition: none !important; }
+/* On the page the album is closed: page buttons only appear once it is open. */
+.album:not(.is-full) .album__controls { display: none; }
+.album .book:focus-visible, .album .pbook:focus-visible { outline: 2px solid var(--metal); outline-offset: 8px; }
+/* "Open" on the cover reads as something to tap. */
+.cover__hint {
+  font: 500 11px/1 var(--font-body); font-style: normal; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--metal); opacity: 1; padding: .9em 1.6em .9em 1.88em;
+  border: 1px solid color-mix(in srgb, var(--metal) 60%, transparent); border-radius: 2em;
+}
+.pbook .cover__hint { font-size: 2.9cqw; bottom: 7cqw; }
+/* The whole closed album shows on arrival, with room to spare round it. */
+.album-intro { padding: clamp(22px, 2.4vw, 36px) var(--gutter) clamp(8px, 1vw, 14px); }
+#album.album:not(.is-full) { padding-top: clamp(18px, 2vw, 28px); }
+.album:not(.is-full) .book { width: min(900px, 100%, max(560px, calc((100vh - 500px) * 1.6))); min-width: 0; }
+.album__open { margin-top: 18px; }
+/* Phones: the cover says "The Album", so the heading above it steps aside
+   (it stays for screen readers) and the closed album fits the first screen. */
+@media (max-width: 899px) {
+  .album-intro { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #album.album:not(.is-full) { padding-top: 22px; }
+  .album:not(.is-full) .pbook { width: min(100% - 36px, 440px, max(240px, calc((100svh - 300px) * .8))); margin: 6px auto 4px; }
+}

@@ -239,7 +239,7 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (viewer.open || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (viewer.open || !isFull() || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'ArrowRight') { wide.matches ? turnTo(cur + 1) : deckStep(1); }
     if (e.key === 'ArrowLeft') { wide.matches ? turnTo(cur - 1) : deckStep(-1); }
   });
@@ -281,7 +281,7 @@
     prevBtn.disabled = pcur === 0;
     nextBtn.disabled = pcur === pleaves.length - 1;
     var n = pcur - 1; // scrapbook pages start after the intro
-    status.textContent = pcur === 0 ? 'Cover' : pcur === 1 ? 'Introduction' :
+    status.textContent = pcur === 0 ? 'Cover' : pcur === 1 ? 'Swipe to turn the page' :
       n <= ppages.length ? 'Page ' + n + ' of ' + ppages.length : pcur === pleaves.length - 1 ? 'Back cover' : 'The end';
   }
   var pTimer, pwrap = deck.parentNode;
@@ -301,46 +301,126 @@
   }
   function deckStatus() { pLayout(); }
   deck.addEventListener('click', function (e) {
-    if (e.target.closest('a, button')) return;
+    if (e.target.closest('a, button') || Date.now() - (+deck.dataset.swiped || 0) < 400) return;
     var r = deck.getBoundingClientRect();
     deckStep(e.clientX - r.left < r.width / 3 && pcur > 0 ? -1 : 1);
   });
-  var px = null, py = null;
-  deck.addEventListener('touchstart', function (e) { px = e.touches[0].clientX; py = e.touches[0].clientY; }, { passive: true });
-  deck.addEventListener('touchend', function (e) {
-    if (px === null) return;
-    var dx = e.changedTouches[0].clientX - px, dy = e.changedTouches[0].clientY - py;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { deckStep(dx < 0 ? 1 : -1); e.preventDefault(); }
-    px = null;
-  });
+  // Swipe: the page follows the finger, then turns or falls back.
+  var drag = null;
+  function dragLeaf(d) { return d.dir > 0 ? pleaves[pcur] : pleaves[pcur - 1]; }
+  deck.addEventListener('touchstart', function (e) {
+    if (!isFull() || e.touches.length !== 1) { drag = null; return; }
+    drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), axis: null, dx: 0, w: deck.offsetWidth };
+  }, { passive: true });
+  deck.addEventListener('touchmove', function (e) {
+    if (!drag) return;
+    var dx = e.touches[0].clientX - drag.x, dy = e.touches[0].clientY - drag.y;
+    if (!drag.axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      drag.dir = dx < 0 ? 1 : -1;
+      if (drag.axis === 'y' || (drag.dir > 0 ? pcur >= pleaves.length - 1 : pcur <= 0)) { drag = null; return; }
+      clearTimeout(pTimer);
+      pwrap.classList.remove('is-flat');
+      hydrate(pleaves[pcur + 1]);
+    }
+    if (e.cancelable) e.preventDefault();
+    drag.dx = dx;
+    var lf = dragLeaf(drag), w = drag.w;
+    // How far over the page is: 0 lying flat on the right, 1 fully turned.
+    var k = drag.dir > 0 ? Math.min(1, Math.max(0, -dx / w)) : 1 - Math.min(1, Math.max(0, dx / w));
+    lf.style.transition = 'none';
+    lf.style.transform = 'rotateY(' + (-160 * k).toFixed(1) + 'deg)';
+    lf.style.opacity = String(Math.min(1, (1 - k) * 2.2).toFixed(3));
+  }, { passive: false });
+  function dragEnd() {
+    if (!drag || !drag.axis) { drag = null; return; }
+    var d = drag; drag = null;
+    var lf = dragLeaf(d);
+    var fast = Math.abs(d.dx) > 30 && Date.now() - d.t < 300;
+    var go = (Math.abs(d.dx) > d.w * 0.22 || fast) && (d.dx < 0) === (d.dir > 0);
+    lf.style.transition = ''; lf.style.transform = ''; lf.style.opacity = '';
+    if (go) deckStep(d.dir);
+    else { clearTimeout(pTimer); pTimer = setTimeout(function () { pwrap.classList.add('is-flat'); }, reduce ? 0 : 850); }
+    deck.dataset.swiped = Date.now(); // the click that may follow is not a tap
+  }
+  deck.addEventListener('touchend', dragEnd);
+  deck.addEventListener('touchcancel', dragEnd);
 
   // ---------- Full screen ----------
-  // On the page the album is a closed book. Tap it (or any photo in it) and it
-  // opens to fill the screen, like the enlarged photo, with the pages turning
-  // inside it. A tap on a photo there enlarges that photo.
+  // On the page the album is a closed book. Tap it and it grows out of the
+  // page to fill the screen on a dark ground, then the cover swings open.
+  // The phone's Back gesture, the close button and Esc all close it again,
+  // back to the closed book, and the next opening carries on at the same page.
   var album = document.getElementById('album');
   var closeBtn = album.querySelector('[data-full-close]');
+  var holder = document.createElement('div'); // keeps the page from jumping while the album is lifted out
+  var resumeAt = 0, openTimer, pushed = false;
   function isFull() { return album.classList.contains('is-full'); }
+  function curPage() { return wide.matches ? cur : pcur; }
+  function goPage(n) { wide.matches ? turnTo(n) : deckGo(n); }
   function enterFull() {
     if (isFull()) return;
+    var menu = document.querySelector('.nav.is-open'); // close the site menu if it was left open
+    if (menu) { menu.classList.remove('is-open'); document.querySelector('.nav-toggle').setAttribute('aria-expanded', 'false'); }
+    var wrap = wide.matches ? stage : pwrap, el = wide.matches ? book : deck;
+    var from = el.getBoundingClientRect();
+    holder.style.height = album.offsetHeight + 'px';
+    album.parentNode.insertBefore(holder, album);
     album.classList.add('is-full');
     document.documentElement.classList.add('album-open');
     closeBtn.hidden = false;
-    openBtns(true);
-    if (wide.matches ? cur === 0 : pcur === 0) { wide.matches ? turnTo(1) : deckGo(1); }
+    openBtns(true); asButton(false);
+    if (!pushed && history.pushState) { history.pushState({ album: 1 }, ''); pushed = true; }
+    var to = el.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    var target = resumeAt > 1 ? resumeAt : 1, grow = 0;
+    if (!reduce && wrap.animate && to.width && from.width) {
+      // Grow the closed album from where it sat on the page.
+      grow = 520;
+      var s = from.width / to.width;
+      var dx = from.left + from.width / 2 - (to.left + to.width / 2);
+      var dy = from.top + from.height / 2 - (to.top + to.height / 2);
+      wrap.style.transformOrigin = (to.left + to.width / 2 - wr.left) + 'px ' + (to.top + to.height / 2 - wr.top) + 'px';
+      wrap.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')' }, { transform: 'none' }],
+        { duration: grow, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      album.animate([{ backgroundColor: 'rgba(28,28,26,0)' }, { backgroundColor: 'rgba(28,28,26,1)' }], { duration: grow * .8, easing: 'ease-out' });
+      [closeBtn, album.querySelector('.album__controls')].forEach(function (x) {
+        x.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], { duration: grow + 200 });
+      });
+    }
+    // Then the cover opens (to the page left off at, if it was opened before).
+    clearTimeout(openTimer);
+    openTimer = setTimeout(function () { if (isFull() && curPage() === 0) goPage(target); }, grow ? grow + 60 : 0);
     closeBtn.focus({ preventScroll: true });
   }
   function exitFull() {
     if (!isFull()) return;
+    clearTimeout(openTimer);
+    resumeAt = curPage();
     album.classList.remove('is-full');
+    if (holder.parentNode) holder.parentNode.removeChild(holder);
     document.documentElement.classList.remove('album-open');
     closeBtn.hidden = true;
-    openBtns(false);
+    openBtns(false); asButton(true);
+    // Back on the page it is a closed book again.
+    if (wide.matches) { cur = 0; flatten(false); book.classList.add('no-anim'); layout(-1); void book.offsetWidth; book.classList.remove('no-anim'); flatten(true); }
+    else { pcur = 0; deck.classList.add('no-anim'); pLayout(); void deck.offsetWidth; deck.classList.remove('no-anim'); pwrap.classList.add('is-flat'); }
+    refresh();
+    if (!reduce && album.animate) album.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
   }
+  // Close by going back, so the Back button and the close button agree.
+  function requestClose() {
+    if (pushed && history.state && history.state.album) history.back(); else exitFull();
+  }
+  window.addEventListener('popstate', function () {
+    pushed = false;
+    if (viewer.open) viewer.close();
+    exitFull();
+  });
   function openBtns(full) {
     album.querySelectorAll('[data-full-open]').forEach(function (b) { b.hidden = full; });
   }
-  closeBtn.addEventListener('click', exitFull);
+  closeBtn.addEventListener('click', requestClose);
   album.addEventListener('click', function (e) {
     if (isFull() || !e.target.closest('.book, .pbook')) return;
     e.preventDefault(); e.stopPropagation();
@@ -363,8 +443,21 @@
   album.querySelectorAll('[data-full-open]').forEach(function (b) {
     b.addEventListener('click', enterFull);
   });
+  // The closed album works as a button for keyboards too.
+  function asButton(on) {
+    [book, deck].forEach(function (el) {
+      if (on) { el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', 'Open the album'); }
+      else { el.removeAttribute('role'); el.removeAttribute('tabindex'); el.removeAttribute('aria-label'); }
+    });
+  }
+  asButton(true);
+  [book, deck].forEach(function (el) {
+    el.addEventListener('keydown', function (e) {
+      if (!isFull() && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); enterFull(); }
+    });
+  });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isFull() && !viewer.open) exitFull();
+    if (e.key === 'Escape' && isFull() && !viewer.open) requestClose();
   });
 
   // ---------- Larger view ----------
