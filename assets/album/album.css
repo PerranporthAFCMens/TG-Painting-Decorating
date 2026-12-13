@@ -185,9 +185,9 @@ button.print:hover { transform: rotate(var(--tilt, 0deg)) scale(1.03); box-shado
 
 /* ---------- A neater, more finished album (Dec 2026) ----------
    Prints sit square and evenly spaced on the page, each in a fine
-   ivory mount with a hairline brass keyline, and captions are written
-   in a copperplate hand above a small spaced caption line. */
-:root { --font-script: "Pinyon Script", "Cormorant Garamond", Georgia, serif; }
+   ivory mount with a hairline brass keyline, and titles are set in
+   engraved small capitals above a small spaced caption line. */
+:root { --font-script: "Cormorant SC", "Cormorant Garamond", Georgia, serif; }
 .print { transform: none; padding: 2.4%; background: #FDFCF8;
   box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.08), 0 14px 30px -18px rgba(0,0,0,.45); }
 .print::after { inset: 1.2%; background: none; border: 1px solid color-mix(in srgb, var(--metal) 55%, transparent); }
@@ -197,17 +197,17 @@ button.print:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(0,0
 
 .scrap__head { left: 0; right: 0; top: 5.5%; text-align: center; }
 .scrap__head .eyebrow { color: var(--accent); }
-.scrap__head h2 { margin-top: 6px; font: 400 clamp(30px, 3vw, 42px)/1.1 var(--font-script); color: var(--primary); }
+.scrap__head h2 { margin-top: 6px; font: 500 clamp(24px, 2.3vw, 32px)/1.15 var(--font-script); letter-spacing: .12em; color: var(--primary); }
 .scrap__head::after { content: ""; display: block; width: 44px; height: 3px; margin: 10px auto 0;
   border-top: 1px solid var(--metal); border-bottom: 1px solid var(--metal); }
 
 .scrap__cap { transform: none; text-align: center; }
 .scrap__cap .cap__title, .page figcaption .cap__title, .sheet figcaption .cap__title {
-  display: block; font: 400 clamp(20px, 1.7vw, 26px)/1.15 var(--font-script); color: var(--text); }
+  display: block; font: 500 clamp(16px, 1.3vw, 19px)/1.2 var(--font-script); letter-spacing: .1em; color: var(--text); }
 .scrap__cap .cap__place, .page figcaption .cap__place, .sheet figcaption .cap__place {
   display: block; margin-top: 3px; font: 400 10.5px/1.4 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); }
 .scrap__cap .cap__place::before { content: none; }
-.viewer .cap__title { font-family: var(--font-script); font-size: 28px; }
+.viewer .cap__title { font-family: var(--font-script); font-weight: 500; font-style: normal; font-size: 24px; letter-spacing: .1em; }
 .page--scrap .folio { left: 0; right: 0; text-align: center; font: italic 400 14px/1 var(--font-display); letter-spacing: 0; }
 
 /* The album page shares id="album" with the home page band; keep its pages dark-on-paper. */
@@ -235,9 +235,9 @@ button.print:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(0,0
 .pleaf .page--cover { border-radius: 0 3px 3px 0; }
 
 .pbook .eyebrow { font-size: 2.9cqw; letter-spacing: .22em; }
-.pbook .scrap__head h2 { font-size: 7.4cqw; margin-top: 1.2cqw; }
+.pbook .scrap__head h2 { font-size: 6.4cqw; margin-top: 1.2cqw; }
 .pbook .scrap__head::after { margin-top: 2cqw; width: 10cqw; }
-.pbook .scrap__cap .cap__title { font-size: 5.6cqw; }
+.pbook .scrap__cap .cap__title { font-size: 4.6cqw; }
 .pbook .scrap__cap .cap__place { font-size: 2.7cqw; letter-spacing: .12em; margin-top: .6cqw; }
 .pbook .page--scrap .folio { font-size: 3.6cqw; bottom: 3cqw; }
 .pbook .cover__name { font-size: 9cqw; }
@@ -320,13 +320,13 @@ html.album-open { overflow: hidden; }
 .photos__job { padding: clamp(28px, 3vw, 44px) 0; border-top: 1px solid var(--border); }
 .photos__head { text-align: center; margin-bottom: clamp(20px, 2vw, 28px); }
 .photos__head .eyebrow { color: var(--accent); }
-.photos__head h2 { margin-top: 6px; font: 400 clamp(30px, 3vw, 42px)/1.1 var(--font-script); color: var(--primary); }
+.photos__head h2 { margin-top: 6px; font: 500 clamp(24px, 2.3vw, 32px)/1.15 var(--font-script); letter-spacing: .12em; color: var(--primary); }
 .photos__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 42vw), 1fr)); gap: 28px 20px; }
 .photos__grid button { display: block; width: 100%; padding: 0; background: none; border: 0; cursor: zoom-in; color: inherit; text-align: center; }
 .photos__pic { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--surface-alt); }
 .photos__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
 .photos__grid button:hover .photos__pic img { transform: scale(1.03); }
-.photos__grid .cap__title { display: block; margin-top: 10px; font: 400 clamp(19px, 1.5vw, 23px)/1.15 var(--font-script); color: var(--text); }
+.photos__grid .cap__title { display: block; margin-top: 10px; font: 500 clamp(15px, 1.2vw, 18px)/1.2 var(--font-script); letter-spacing: .1em; color: var(--text); }
 
 /* At rest the pages are laid out flat, without 3D, so photos stay sharp.
    This draws exactly what the 3D turn ends on. */
@@ -371,3 +371,14 @@ html.album-open { overflow: hidden; }
 .album-intro { padding: clamp(28px, 3.5vw, 52px) var(--gutter) clamp(20px, 2.4vw, 32px); }
 #album.album:not(.is-full) { padding-top: clamp(28px, 3vw, 44px); }
 .album:not(.is-full) .book { width: min(1180px, 100%, calc((100vh - 400px) * 1.6), 900px); min-width: 520px; }
+
+/* Book text follows the size of the book (cqw = 1% of the open spread),
+   so small laptop windows get a smaller book with text in proportion
+   instead of large text crowding small prints. Full size from a 1180px book. */
+.book { container-type: inline-size; }
+.book .scrap__head .eyebrow { font-size: clamp(9px, 1.02cqw, 12px); }
+.book .scrap__head h2 { font-size: clamp(16px, 2.72cqw, 32px); }
+.book .scrap__head::after { margin-top: clamp(6px, .85cqw, 10px); }
+.book .scrap__cap .cap__title { font-size: clamp(12px, 1.6cqw, 19px); }
+.book .scrap__cap .cap__place { font-size: clamp(9px, .9cqw, 10.5px); }
+.book .scrap__slot .scrap__cap { margin-top: clamp(6px, 1.1cqw, 13px); }

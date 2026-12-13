@@ -409,6 +409,57 @@
     if (wide.matches) bookShowPhoto(vIndex); else deckShowPhoto(vIndex);
   });
 
+  // Fit each book page as it is actually drawn: prints and captions are
+  // spaced evenly between the heading and the page number, and prints are
+  // made a little smaller when captions need more room. Captions keep a
+  // fixed text size while the page scales with the window, so a fixed
+  // allowance let them run under the next print on smaller screens
+  // (and Safari draws mounted prints a few pixels taller than Chrome).
+  function fitPage(pg) {
+    var H = pg.clientHeight, slots = [].slice.call(pg.querySelectorAll('.scrap__slot'));
+    if (!H || !slots.length) return;
+    var head = pg.querySelector('.scrap__head'), folio = pg.querySelector('.folio');
+    var pad = H * 0.035, gap = H * 0.045;
+    var top = head ? head.offsetTop + head.offsetHeight + pad : H * 0.06;
+    var avail = (folio ? folio.offsetTop : H) - pad - top;
+    var row = slots.length === 2 && slots[0].style.left !== slots[1].style.left; // two side by side
+    var prints = slots.map(function (s) { return s.querySelector('.print'); });
+    prints.forEach(function (pr) {
+      if (!pr.dataset.w) pr.dataset.w = parseFloat(pr.style.width);
+      pr.style.width = pr.dataset.w + '%';
+    });
+    function measure() {
+      var ph = prints.map(function (pr) { return pr.offsetHeight; });
+      var ch = slots.map(function (s, i) { return s.offsetHeight - ph[i]; });
+      var total = row ? Math.max.apply(null, ph) + Math.max.apply(null, ch)
+        : slots.reduce(function (t, s) { return t + s.offsetHeight; }, 0) + gap * (slots.length - 1);
+      return { ph: ph, ch: ch, total: total };
+    }
+    var m = measure();
+    for (var tries = 0; m.total > avail && tries < 4; tries++) {
+      var printsH = row ? Math.max.apply(null, m.ph) : m.ph.reduce(function (a, b) { return a + b; }, 0);
+      var k = Math.max(0.5, (avail - (m.total - printsH)) / printsH) * 0.99;
+      prints.forEach(function (pr) { pr.style.width = (parseFloat(pr.style.width) * k).toFixed(2) + '%'; });
+      m = measure();
+    }
+    var y = top + Math.max(0, (avail - m.total) / 2), tallest = Math.max.apply(null, m.ph);
+    slots.forEach(function (s, i) {
+      var t = row ? y + tallest - m.ph[i] : y; // a pair sits on a common line
+      s.style.top = (t / H * 100).toFixed(2) + '%';
+      if (!row) y += s.offsetHeight + gap;
+    });
+  }
+  function fitBook() {
+    if (wide.matches) [].forEach.call(book.querySelectorAll('.page--scrap'), fitPage);
+  }
+  var fitTimer;
+  // Refit whenever the book changes size: window resize or full-screen album.
+  var refit = function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitBook, 120); };
+  if (window.ResizeObserver) new ResizeObserver(refit).observe(book); else window.addEventListener('resize', refit);
+  wide.addEventListener('change', fitBook);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBook);
+  fitBook();
+
   function refresh() { if (wide.matches) layout(-1); else deckStatus(); }
   wide.addEventListener('change', refresh);
   window.addEventListener('resize', function () { if (!wide.matches) deckStatus(); });
